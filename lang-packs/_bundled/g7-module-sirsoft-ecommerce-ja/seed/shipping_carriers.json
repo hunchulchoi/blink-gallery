@@ -1,0 +1,38 @@
+{
+  "cj": {
+    "name": "CJ大韓通運"
+  },
+  "hanjin": {
+    "name": "ハンジン宅配"
+  },
+  "lotte": {
+    "name": "ロッテ宅配"
+  },
+  "logen": {
+    "name": "ロジェン宅配"
+  },
+  "ups": {
+    "name": "UPS"
+  },
+  "ems": {
+    "name": "EMS"
+  },
+  "dhl": {
+    "name": "DHL"
+  },
+  "fedex": {
+    "name": "FedEx"
+  },
+  "sf": {
+    "name": "SF Express"
+  },
+  "yamato": {
+    "name": "ヤマト運輸"
+  },
+  "sagawa": {
+    "name": "佐川急便"
+  },
+  "other": {
+    "name": "その他"
+  }
+}

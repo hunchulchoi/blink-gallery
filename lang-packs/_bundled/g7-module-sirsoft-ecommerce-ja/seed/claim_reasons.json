@@ -1,0 +1,44 @@
+{
+  "order_mistake": {
+    "name": "注文ミス"
+  },
+  "changed_mind": {
+    "name": "単純な心変わり"
+  },
+  "reorder_other": {
+    "name": "別の商品で再注文"
+  },
+  "delayed_delivery": {
+    "name": "配送遅延"
+  },
+  "product_info_different": {
+    "name": "商品情報の相違"
+  },
+  "admin_cancel": {
+    "name": "管理者キャンセル"
+  },
+  "etc": {
+    "name": "その他"
+  },
+  "size_mismatch": {
+    "name": "サイズが合わない"
+  },
+  "color_mismatch": {
+    "name": "色·デザインが気に入らない"
+  },
+  "wrong_option_selected": {
+    "name": "オプションを誤って選択した"
+  },
+  "defective_product": {
+    "name": "商品不良·破損"
+  },
+  "wrong_product_delivered": {
+    "name": "別の商品が配送された"
+  },
+  "damaged_in_transit": {
+    "name": "配送中に破損"
+  },
+  "auto_cancel_expired": {
+    "name": "入金期限切れによる自動キャンセル"
+  }
+}

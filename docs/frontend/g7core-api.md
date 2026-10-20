@@ -1,0 +1,1202 @@
+# G7Core 전역 API 레퍼런스
+
+> **버전**: engine-v1.4.0+
+> **관련 문서**: [state-management.md](state-management.md) | [components.md](components.md) | [data-binding.md](data-binding.md)
+
+---
+
+## TL;DR (5초 요약)
+
+```text
+1. G7Core.state: get/set/subscribe 전역 상태 관리
+2. G7Core.toast: success/error/info/warning 알림
+3. G7Core.modal: open/close 모달 제어
+4. G7Core.t(): 다국어 번역 함수
+5. G7Core.dispatch(): 액션 프로그래밍 실행
+```
+
+---
+
+## 분리된 문서
+
+이 문서는 가독성을 위해 다음과 같이 분리되었습니다:
+
+| 문서 | 내용 |
+|------|------|
+| **g7core-api.md** (현재) | 개요, 상태 관리, 토스트 알림, 모달 관리, 네비게이션, 스타일 헬퍼, 플러그인/모듈 설정, 확장 자산, 방문자 동의, 전역 상태 계약 |
+| [g7core-api-advanced.md](g7core-api-advanced.md) | 다국어, 액션 실행, 컴포넌트 이벤트, 이벤트 생성 헬퍼, 렌더링 헬퍼, 인증/API, WebSocket, 반응형, React Hooks, 타입 정의 |
+
+---
+
+## 목차
+
+1. [개요](#개요)
+2. [상태 관리 (G7Core.state)](#상태-관리-g7corestate)
+3. [토스트 알림 (G7Core.toast)](#토스트-알림-g7coretoast)
+4. [모달 관리 (G7Core.modal)](#모달-관리-g7coremodal)
+5. [네비게이션 (G7Core.navigation)](#네비게이션-g7corenavigation)
+6. [스타일 헬퍼 (G7Core.style)](#스타일-헬퍼-g7corestyle)
+7. [플러그인 설정 (G7Core.plugin)](#플러그인-설정-g7coreplugin)
+8. [모듈 설정 (G7Core.module)](#모듈-설정-g7coremodule)
+9. [확장 자산 (G7Core.asset, G7Core.assets)](#확장-자산-g7coreasset-g7coreassets)
+10. [방문자 동의 (G7Core.consent)](#방문자-동의-g7coreconsent)
+11. [전역 상태 계약 (G7Core.stateContracts)](#전역-상태-계약-g7corestatecontracts)
+
+---
+
+## 개요
+
+`G7Core`는 템플릿 엔진이 전역으로 노출하는 API 네임스페이스입니다. 컴포넌트 코드(TypeScript/JavaScript)에서 템플릿 엔진의 기능에 접근할 때 사용합니다.
+
+### API 카테고리
+
+| 카테고리 | API | 설명 | 문서 |
+|----------|-----|------|------|
+| 상태 관리 | `G7Core.state` | 전역 상태 조회/설정/구독 | 현재 문서 |
+| UI 알림 | `G7Core.toast` | 토스트 알림 표시 | 현재 문서 |
+| 모달 | `G7Core.modal` | 모달 열기/닫기 | 현재 문서 |
+| 네비게이션 | `G7Core.navigation` | 페이지 전환 상태 | 현재 문서 |
+| 스타일 | `G7Core.style` | Tailwind 클래스 병합 | 현재 문서 |
+| 플러그인 | `G7Core.plugin` | 플러그인 설정 조회 | 현재 문서 |
+| 모듈 | `G7Core.module` | 모듈 설정 조회 | 현재 문서 |
+| 다국어 | `G7Core.locale`, `G7Core.t` | 로케일 관리, 번역 | [고급 API](g7core-api-advanced.md) |
+| 액션 | `G7Core.dispatch` | 액션 실행 | [고급 API](g7core-api-advanced.md) |
+| 이벤트 | `G7Core.componentEvent` | 컴포넌트 간 이벤트 | [고급 API](g7core-api-advanced.md) |
+| 헬퍼 | `G7Core.create*Event` | 이벤트 객체 생성 | [고급 API](g7core-api-advanced.md) |
+| 렌더링 | `G7Core.renderItemChildren` | 반복 아이템 렌더링 | [고급 API](g7core-api-advanced.md) |
+| 인증 | `G7Core.AuthManager` | 인증 상태 관리 | [고급 API](g7core-api-advanced.md) |
+| API | `G7Core.api` | API 클라이언트 | [고급 API](g7core-api-advanced.md) |
+| WebSocket | `G7Core.websocket` | 실시간 통신 | [고급 API](g7core-api-advanced.md) |
+| 확장 자산 URL | `G7Core.asset` | 템플릿/모듈/플러그인 자산 URL 생성, 재시도 로더 | 현재 문서 |
+| 자산 실패 안내 | `G7Core.assets` | 자산 로드 실패 표면화 및 재시도 | 현재 문서 |
+| 방문자 동의 | `G7Core.consent` | 동의 스냅샷 조회/재조회/구독 | 현재 문서 |
+| 상태 계약 | `G7Core.stateContracts` | 공개 전역 상태의 소유자와 모양 조회 | 현재 문서 |
+| React Hooks | `G7Core.useControllableState` | 상태 패턴 훅 | [고급 API](g7core-api-advanced.md) |
+
+### 사용 컨텍스트
+
+```typescript
+// G7Core는 window 객체에 노출됨
+const G7Core = (window as any).G7Core;
+
+// 또는 타입 안전하게 접근
+const toast = (window as any).G7Core?.toast;
+```
+
+---
+
+## 상태 관리 (G7Core.state)
+
+전역 상태를 관리하는 API입니다.
+
+> 상세 내용: [state-management.md](state-management.md#g7corestate-javascript-api)
+
+### API 목록
+
+| 메서드 | 설명 | 반환값 |
+|--------|------|--------|
+| `get()` | 현재 전역 상태 반환 | `Record<string, any>` |
+| `set(updates, options?)` | 상태 객체로 업데이트 (dot notation 지원, merge 옵션) | `void` |
+| `getGlobal()` | `get()`의 별칭 (하위 호환성) | `Record<string, any>` |
+| `setGlobal(updates)` | `set()`의 별칭 (하위 호환성) | `void` |
+| `setLocal(updates, options?)` | 컴포넌트 로컬 상태 업데이트 (dot notation, scope 옵션 지원) | `void` |
+| `getLocal()` | 컴포넌트 로컬 상태 조회 | `Record<string, any>` |
+| `getIsolated(scopeId)` | 격리된 스코프 상태 조회 (engine-v1.14.0+) | `Record<string, any> \| null` |
+| `setIsolated(scopeId, updates, options?)` | 격리된 스코프 상태 업데이트 (engine-v1.14.0+, merge 옵션) | `void` |
+| `update(updater)` | 함수형 업데이트 | `void` |
+| `subscribe(listener)` | 상태 변경 구독 | 구독 해제 함수 |
+| `getDataSource(id)` | 데이터 소스 값 조회 | `DataSourceValue \| undefined` |
+
+### setLocal / getLocal (engine-v1.12.0+)
+
+커스텀 핸들러에서 컴포넌트의 로컬 상태(`_local`)를 직접 업데이트할 때 사용합니다.
+
+**시그니처**:
+
+```typescript
+setLocal(updates: Record<string, any>, options?: {
+  scope?: 'current' | 'parent' | 'root';
+  merge?: 'deep' | 'shallow' | 'replace';  // engine-v1.18.0+ (기본: 'deep')
+  debounce?: number;         // engine-v1.41.0+ — 디바운스 지연 시간 (ms)
+  debounceKey?: string;      // engine-v1.41.0+ — 디바운스 고유 키
+  render?: boolean;          // engine-v1.42.0+ (기본: true) — false이면 React 리렌더 건너뜀
+}): void
+getLocal(): Record<string, any>
+```
+
+**동작 원리**:
+
+- 액션 실행 중: 컴포넌트의 `dynamicState`를 직접 업데이트하여 즉시 UI에 반영
+- 액션 외부: 전역 `_local` 업데이트 (fallback)
+
+**render: false** (engine-v1.42.0+): 값은 `globalState._local`에 저장하되 React 리렌더를 건너뜁니다.
+외부 라이브러리(CKEditor 등)가 자체 DOM을 관리하는 경우, React 트리 리렌더가 불필요하므로 성능을 대폭 개선합니다.
+`flushPendingDebounceTimers` 실행 시(저장 직전)에는 항상 render: true로 강제되어 데이터 정합성이 보장됩니다.
+
+```typescript
+// 외부 라이브러리에서 자체 DOM을 관리하는 경우 — 리렌더 없이 값만 저장
+G7Core.state.setLocal({
+  [`form.${name}.${locale}`]: html,
+  hasChanges: true,
+}, {
+  debounce: 300,
+  debounceKey: `editor-sync-${name}`,
+  render: false,
+});
+```
+
+**dot notation 지원** (engine-v1.2.0+): 중첩된 객체 경로를 dot notation으로 표현할 수 있습니다.
+
+```typescript
+// 커스텀 핸들러에서 사용
+export function toggleOptionHandler(action: any, context: any): void {
+  const G7Core = (window as any).G7Core;
+
+  // 현재 로컬 상태 가져오기
+  const currentLocal = G7Core.state.getLocal();
+
+  // 로컬 상태 업데이트
+  G7Core.state.setLocal({
+    selectedItems: [...currentLocal.selectedItems, newItem],
+    isLoading: false,
+  });
+
+  // dot notation 지원 (중첩 객체)
+  G7Core.state.setLocal({
+    "filter.orderStatus": ["paid", "shipped"]
+  });
+  // 결과: { filter: { orderStatus: ["paid", "shipped"] } }
+}
+```
+
+**scope 옵션 (engine-v1.15.0+)**: 모달이나 중첩 레이아웃에서 부모/루트 컨텍스트의 `_local`에 접근할 때 사용합니다.
+
+| scope 값 | 설명 | 사용 시점 |
+|----------|------|----------|
+| `'current'` (기본값) | 현재 컨텍스트의 `_local` 업데이트 | 일반적인 상태 업데이트 |
+| `'parent'` | 부모 레이아웃의 `_local` 업데이트 | 모달에서 부모 상태 업데이트 시 |
+| `'root'` | 최상위 레이아웃의 `_local` 업데이트 | 중첩 모달에서 최상위 상태 업데이트 시 |
+
+```typescript
+// 모달 확인 버튼 핸들러에서 부모 상태 업데이트
+export function updateParentFormHandler(action: any, context: any): void {
+  const G7Core = (window as any).G7Core;
+  const form = action.params?.form;
+
+  // 부모 레이아웃의 _local.form.fields 업데이트
+  G7Core.state.setLocal({
+    'form.fields': updatedFields,
+  }, { scope: 'parent' });
+
+  G7Core.toast.success('변경되었습니다');
+}
+```
+
+**scope 사용 시 주의사항**:
+
+- `openModal` 시 부모 컨텍스트가 `__g7LayoutContextStack`에 push됨
+- `closeModal` 시 스택에서 pop됨
+- **sequence 순서가 중요**: 핸들러가 `closeModal`보다 먼저 실행되어야 함
+  - ❌ `closeModal` → `handler`: 핸들러 실행 시 스택이 비어있음
+  - ✅ `handler` → `closeModal`: 핸들러 실행 시 부모 컨텍스트 존재
+
+**주의사항**:
+
+- ActionDispatcher의 액션 실행 중에만 `dynamicState` 업데이트가 동작합니다
+- 액션 외부에서 호출하면 전역 `_local`이 업데이트됩니다
+- `expandChildren` 내부 액션에서도 정상 동작합니다 (componentContext 자동 전달)
+- dot notation 경로는 자동으로 중첩 객체로 변환되어 깊은 병합됩니다
+- `scope: 'parent'/'root'` 사용 시 컨텍스트 스택이 비어있으면 `current`로 폴백됩니다
+- `merge` 옵션 (engine-v1.18.0+): 병합 방식을 지정합니다 (`'deep'` | `'shallow'` | `'replace'`, 기본: `'deep'`)
+
+**merge 옵션 사용 예시**:
+
+```typescript
+// replace: 기존 _local을 완전히 교체
+G7Core.state.setLocal({
+  formData: { name: '', price: 0 }
+}, { merge: 'replace' });
+
+// shallow: 최상위 키만 덮어쓰기
+G7Core.state.setLocal({
+  filter: { status: 'all', keyword: '' }
+}, { merge: 'shallow' });
+```
+
+### getIsolated / setIsolated (engine-v1.14.0+)
+
+격리된 스코프의 상태를 조회하거나 업데이트합니다. `scopeId`로 특정 격리 스코프를 식별합니다.
+
+**사용 시점**:
+
+- 커스텀 핸들러에서 특정 격리 스코프의 상태에 접근해야 할 때
+- 컴포넌트 외부에서 격리된 상태를 프로그래밍 방식으로 조작해야 할 때
+
+```typescript
+// 커스텀 핸들러에서 사용
+export function categorySelectHandler(action: any, context: any): void {
+  const G7Core = (window as any).G7Core;
+
+  // 격리 상태 조회
+  const state = G7Core.state.getIsolated('category-selector');
+  console.log(state?.selectedCategories);
+
+  // 격리 상태 업데이트
+  G7Core.state.setIsolated('category-selector', {
+    currentStep: 2,
+    selectedCategories: [...state.selectedCategories, newCategory],
+  });
+}
+```
+
+**주의사항**:
+
+- `scopeId`는 레이아웃 JSON의 `isolatedScopeId` 속성과 일치해야 합니다
+- 해당 `scopeId`의 격리 스코프가 마운트되지 않은 경우 `getIsolated`는 `null`을 반환합니다
+- `setIsolated`는 스코프가 없으면 경고 로그를 출력하고 무시합니다
+- 대부분의 경우 액션 context의 `isolatedContext`를 사용하는 것이 권장됩니다
+- `options.merge` (engine-v1.18.0+): 병합 방식 지정 (`'deep'` | `'shallow'` | `'replace'`, 기본: `'deep'`)
+
+**레이아웃에서 scopeId 정의**:
+
+```html
+<div>
+  <isolated-state scope-id="category-selector">
+    <field name="selectedCategories" :value="[]"/>
+    <field name="currentStep" :value="1"/>
+  </isolated-state>
+</div>
+```
+
+> 위는 소스(`.g7.html`), 아래는 그 컴파일 결과인 런타임 계약 JSON 이다.
+
+```json
+{
+  "type": "basic",
+  "name": "Div",
+  "isolatedState": {
+    "selectedCategories": [],
+    "currentStep": 1
+  },
+  "isolatedScopeId": "category-selector",
+  "children": [...]
+}
+```
+
+### 사용 예시
+
+```typescript
+// 상태 조회
+const state = G7Core.state.get();
+console.log(state.sidebarOpen);
+
+// 상태 설정 (기본: 깊은 병합)
+G7Core.state.set({ theme: 'dark' });
+
+// merge 옵션 (engine-v1.18.0+)
+G7Core.state.set({ theme: 'dark', sidebar: { open: true } }, { merge: 'shallow' });
+G7Core.state.set({ theme: 'light' }, { merge: 'replace' });
+
+// 함수형 업데이트 (현재 상태 기반)
+G7Core.state.update(prev => ({
+  count: (prev.count || 0) + 1
+}));
+
+// 상태 변경 구독 — 반환값은 구독 해제 함수
+const unsubscribe = G7Core.state.subscribe((state) => {
+  console.log('상태 변경:', state);
+});
+unsubscribe();
+
+// 데이터 소스 조회 (deprecated - G7Core.dataSource.get() 사용 권장)
+const users = G7Core.state.getDataSource('users');
+console.log(users?.data);
+```
+
+컴포넌트에서 구독할 때는 effect 정리 함수로 해제합니다. 해제하지 않으면 화면을 떠난 뒤에도 리스너가 남아 화면을 오갈수록 쌓입니다.
+
+```tsx
+useEffect(() => {
+  const unsubscribe = G7Core.state.subscribe((state) => {
+    setCartCount(state.cart?.count ?? 0);
+  });
+
+  return unsubscribe;
+}, []);
+```
+
+---
+
+## 데이터소스 관리 (G7Core.dataSource)
+
+데이터소스의 조회, 설정, refetch를 관리하는 API입니다.
+
+> **engine-v1.5.0+** 추가
+
+### API 목록
+
+| 메서드 | 설명 | 반환값 |
+| ------ | ---- | ------ |
+| `get(id)` | 데이터소스 값 조회 | `any \| undefined` |
+| `set(id, data, options?)` | 데이터소스 값 설정 + UI 리렌더링 | `void` |
+| `updateItem(id, path, itemId, updates, options?)` | 배열 내 특정 아이템 부분 업데이트 | `boolean` |
+| `refetch(id, options?)` | 서버에서 데이터 다시 가져오기 | `Promise<any>` |
+
+### set() 옵션
+
+| 옵션 | 타입 | 기본값 | 설명 |
+| ---- | ---- | ------ | ---- |
+| `merge` | `boolean` | `false` | `true`면 기존 데이터와 shallow merge |
+| `sync` | `boolean` | `false` | `true`면 동기 업데이트 |
+
+### updateItem() (engine-v1.13.0+)
+
+배열 내 특정 아이템만 업데이트하여 성능을 최적화합니다.
+
+**시그니처**:
+
+```typescript
+updateItem(
+  dataSourceId: string,
+  itemPath: string,
+  itemId: string | number,
+  updates: Record<string, any>,
+  options?: { idField?: string; merge?: boolean; skipRender?: boolean }
+): boolean
+```
+
+**파라미터**:
+
+| 파라미터 | 타입 | 설명 |
+| -------- | ---- | ---- |
+| `dataSourceId` | `string` | 데이터소스 ID |
+| `itemPath` | `string` | 배열 경로 (예: "data.data", "data.data[0].options") |
+| `itemId` | `string \| number` | 아이템 식별자 |
+| `updates` | `object` | 업데이트할 필드 |
+
+**옵션**:
+
+| 옵션 | 타입 | 기본값 | 설명 |
+| ---- | ---- | ------ | ---- |
+| `idField` | `string` | `"id"` | ID 필드명 |
+| `merge` | `boolean` | `true` | 깊은 병합 여부 |
+| `skipRender` | `boolean` | `false` | 렌더링 스킵 여부 |
+
+**예시**:
+
+```typescript
+// 상품 옵션의 판매가 업데이트
+G7Core.dataSource.updateItem(
+  'products',
+  'data.data[0].options',
+  123,
+  { selling_price: 15000, _modified: true }
+);
+
+// uuid 필드 기준 사용자 업데이트
+G7Core.dataSource.updateItem(
+  'users',
+  'data',
+  'user-456',
+  { name: '홍길동' },
+  { idField: 'uuid' }
+);
+```
+
+### 사용 예시
+
+```typescript
+// 데이터소스 조회
+const products = G7Core.dataSource.get('products');
+console.log(products?.data?.data);  // API 응답 구조에 따라 다름
+
+// 데이터소스 설정 (전체 교체)
+G7Core.dataSource.set('products', {
+    ...currentData,
+    data: {
+        ...currentData.data,
+        data: updatedProductsArray,
+    },
+});
+
+// 데이터소스 설정 (병합)
+G7Core.dataSource.set('products', { data: updatedData }, { merge: true });
+
+// 서버에서 다시 가져오기
+await G7Core.dataSource.refetch('products');
+
+// 캐시 무시하고 다시 가져오기
+await G7Core.dataSource.refetch('products', { skipCache: true });
+```
+
+### 데이터소스 vs 전역 상태
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│  두 가지 데이터 저장소                                        │
+├─────────────────────────────────────────────────────────────┤
+│  1. 데이터소스 (G7Core.dataSource)                           │
+│     - API 응답 저장                                          │
+│     - {{products?.data?.data}}로 바인딩                      │
+│     - 인라인 편집 등 런타임 수정 시 사용                       │
+│                                                              │
+│  2. 전역 상태 (G7Core.state)                                 │
+│     - _global, _local 상태 저장                              │
+│     - UI 상태 (필터, 선택 등) 관리                            │
+│     - initGlobal로 데이터소스 복사 가능 (읽기 전용 용도)       │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### 사용 시점
+
+| 상황 | 사용 API |
+| ---- | -------- |
+| 인라인 편집, 실시간 데이터 수정 | `G7Core.dataSource.set()` |
+| 서버 동기화 필요 | `G7Core.dataSource.refetch()` |
+| UI 상태 (필터, 선택, 토글) | `G7Core.state.set()` |
+| 초기 데이터 읽기 전용 복사 | `initGlobal` 옵션 |
+
+---
+
+## 토스트 알림 (G7Core.toast)
+
+토스트 알림을 표시하는 편의 API입니다.
+
+### API 목록
+
+| 메서드 | 설명 | 파라미터 |
+|--------|------|----------|
+| `show(message, options?)` | 토스트 표시 | message, { type, duration } |
+| `success(message, duration?)` | 성공 토스트 | message, duration(ms) |
+| `error(message, duration?)` | 에러 토스트 | message, duration(ms) |
+| `warning(message, duration?)` | 경고 토스트 | message, duration(ms) |
+| `info(message, duration?)` | 정보 토스트 | message, duration(ms) |
+
+### 토스트 타입
+
+| 타입 | 설명 | 색상 |
+|------|------|------|
+| `success` | 성공 메시지 | 녹색 |
+| `error` | 에러 메시지 | 빨간색 |
+| `warning` | 경고 메시지 | 노란색 |
+| `info` | 정보 메시지 | 파란색 |
+
+### 사용 예시
+
+```typescript
+// 편의 메서드 (권장)
+G7Core.toast.success('저장되었습니다');
+G7Core.toast.error('오류가 발생했습니다');
+G7Core.toast.warning('주의가 필요합니다');
+G7Core.toast.info('정보 메시지');
+
+// duration 지정 (밀리초)
+G7Core.toast.success('저장 완료', 3000);  // 3초 후 자동 닫힘
+
+// 상세 옵션
+G7Core.toast.show('메시지', {
+  type: 'info',
+  duration: 5000
+});
+```
+
+### 내부 동작
+
+토스트 API는 내부적으로 `G7Core.dispatch`를 호출하여 `toast` 핸들러를 실행합니다:
+
+```typescript
+// G7Core.toast.success('메시지')는 내부적으로:
+G7Core.dispatch({
+  handler: 'toast',
+  params: {
+    message: '메시지',
+    type: 'success'
+  }
+});
+```
+
+---
+
+## 모달 관리 (G7Core.modal)
+
+모달을 관리하는 편의 API입니다.
+
+### API 목록
+
+| 메서드 | 설명 | 파라미터 |
+|--------|------|----------|
+| `open(modalId)` | 모달 열기 | modalId: string |
+| `close(modalId?)` | 맨 위 모달 닫기 | modalId?: string — 전달되지만 `closeModal` 핸들러가 읽지 않는다(아래 「알려진 제약」) |
+| `closeAll()` | **동작하지 않음** — 쓰지 않는다 | - |
+| `isOpen(modalId)` | 모달 열림 확인 | modalId: string |
+| `getStack()` | 모달 스택 반환 | - |
+
+#### 알려진 제약 (engine-v1.75.2 기준)
+
+- `closeAll()` 은 엔진에 없는 `closeAllModals` 액션을 보낸다. 창은 하나도 닫히지 않고, 반환값은 `{ success: false }`, 콘솔에는 `Unknown action handler: closeAllModals` 오류가 남는다. 여러 창을 닫으려면 열린 창 수만큼 `closeModal` 을 `sequence` 로 보낸다 — engine-v1.75.2 부터 같은 sequence 안의 `closeModal` 은 매번 최신 스택을 읽는다.
+- `close(modalId)` 의 `modalId` 는 무시된다. 인자와 상관없이 스택 맨 위 창이 닫힌다.
+- 액션 실행 밖(타이머, 외부 SDK 콜백처럼 `__g7ActionContext` 가 없는 곳)에서 `close()` 를 부르면 문맥에 전역 사본이 없어 빈 스택에서 계산한다. 그 결과 **열린 창 전체가 닫힌다**. 같은 자리에서 `open(id)` 를 부르면 스택이 `[id]` 로 바뀌어 아래 창이 사라진다. 종전부터의 동작이며 engine-v1.75.2 도 이 경로는 바꾸지 않았다(`ActionDispatcher.modalStack.test.ts` 가 고정). 부모 창 위에 띄워야 하면 `G7Core.dispatch(action, { componentContext })` 로 문맥을 넘긴다.
+
+### 사용 예시
+
+```typescript
+// 모달 열기
+G7Core.modal.open('confirm_modal');
+
+// 최상위 모달 닫기 (스택에서 pop) — 인자로 ID 를 줘도 맨 위 창이 닫힌다
+G7Core.modal.close();
+
+// 모달 열림 상태 확인
+if (G7Core.modal.isOpen('confirm_modal')) {
+  console.log('모달이 열려 있습니다');
+}
+
+// 현재 모달 스택 조회
+const stack = G7Core.modal.getStack();
+// ['first_modal', 'second_modal'] - 순서대로 쌓인 모달 ID
+```
+
+### 멀티 모달 (중첩 모달) 지원
+
+G7Core는 스택 기반 멀티 모달을 지원합니다:
+
+```typescript
+// 1. 첫 번째 모달 열기
+G7Core.modal.open('confirm_modal');
+// stack: ['confirm_modal']
+
+// 2. 두 번째 모달 열기 (첫 번째 위에 중첩)
+G7Core.modal.open('error_modal');
+// stack: ['confirm_modal', 'error_modal']
+
+// 3. 최상위 모달 닫기
+G7Core.modal.close();
+// stack: ['confirm_modal'] - 첫 번째 모달 다시 표시
+
+// 4. 남은 모달 닫기
+G7Core.modal.close();
+// stack: []
+```
+
+---
+
+## 네비게이션 (G7Core.navigation)
+
+페이지 전환 상태를 관리하는 API입니다.
+
+### API 목록
+
+| 메서드 | 설명 | 반환값 |
+|--------|------|--------|
+| `isPending()` | 전환 진행 중 여부 | `boolean` |
+| `onComplete(callback)` | 전환 완료 시 콜백 실행 | 구독 해제 함수 |
+
+### 사용 예시
+
+```typescript
+// 현재 페이지 전환 중인지 확인
+if (G7Core.navigation.isPending()) {
+  console.log('페이지 전환 중...');
+}
+
+// 전환 완료 시 콜백 실행
+const unsubscribe = G7Core.navigation.onComplete(() => {
+  console.log('페이지 전환 완료');
+  // DOM 조작, 포커스 설정 등
+});
+
+// 구독 해제
+unsubscribe();
+```
+
+### onComplete 동작 방식
+
+`onComplete`는 전환이 시작(`isPending=true`)된 후 완료(`isPending=false`)될 때 콜백을 실행합니다:
+
+```typescript
+// 페이지 이동 후 특정 요소에 포커스
+G7Core.navigation.onComplete(() => {
+  document.getElementById('main-content')?.focus();
+});
+
+// 네비게이션 실행
+G7Core.dispatch({
+  handler: 'navigate',
+  params: { path: '/users' }
+});
+```
+
+---
+
+## 스타일 헬퍼 (G7Core.style)
+
+Tailwind CSS 클래스를 런타임에서 병합하는 헬퍼 API입니다.
+
+컴포넌트에서 기본 클래스와 외부 className이 충돌할 때, 외부 클래스가 기본 클래스를 올바르게 오버라이드할 수 있도록 합니다.
+
+### API 목록
+
+| 메서드 | 설명 | 반환값 |
+|--------|------|--------|
+| `mergeClasses(base, override)` | 충돌하는 Tailwind 클래스 병합 | `string` |
+| `conditionalClass(conditions)` | 조건부 클래스 적용 | `string` |
+| `joinClasses(...classes)` | 여러 클래스 문자열 결합 | `string` |
+
+### mergeClasses
+
+같은 CSS 속성을 제어하는 클래스가 충돌하면 override 클래스를 우선 적용합니다.
+
+```typescript
+// 기본 사용: justify-center가 justify-between으로 대체됨
+G7Core.style.mergeClasses('justify-center items-center', 'justify-between')
+// 결과: 'items-center justify-between'
+
+// variant가 다르면 충돌하지 않음
+G7Core.style.mergeClasses('text-gray-900 dark:text-white', 'text-blue-500')
+// 결과: 'dark:text-white text-blue-500'
+
+// 같은 variant는 충돌
+G7Core.style.mergeClasses('dark:text-white dark:bg-gray-800', 'dark:text-gray-100')
+// 결과: 'dark:bg-gray-800 dark:text-gray-100'
+```
+
+### 지원하는 클래스 그룹
+
+| 그룹 | 설명 | 예시 |
+|------|------|------|
+| justify | Flexbox justify-content | `justify-center`, `justify-between` |
+| items | Flexbox align-items | `items-center`, `items-start` |
+| textAlign | 텍스트 정렬 | `text-left`, `text-center` |
+| display | 디스플레이 속성 | `flex`, `block`, `hidden` |
+| bgColor | 배경색 | `bg-white`, `bg-gray-100` |
+| textColor | 텍스트색 | `text-gray-900`, `text-blue-500` |
+| width/height | 크기 | `w-full`, `h-10` |
+| padding/margin | 여백 | `p-4`, `m-2` |
+| ... | 대부분의 Tailwind 클래스 지원 | - |
+
+### conditionalClass
+
+조건에 따라 클래스를 적용합니다.
+
+```typescript
+G7Core.style.conditionalClass({
+  'bg-blue-500': isPrimary,
+  'bg-gray-500': !isPrimary,
+  'opacity-50': isDisabled,
+})
+// isPrimary=true, isDisabled=true: 'bg-blue-500 opacity-50'
+```
+
+### joinClasses
+
+여러 클래스 문자열을 결합합니다. falsy 값은 무시됩니다.
+
+```typescript
+G7Core.style.joinClasses('flex', isActive && 'bg-blue-500', 'p-4')
+// isActive=true: 'flex bg-blue-500 p-4'
+// isActive=false: 'flex p-4'
+```
+
+### 컴포넌트에서 사용 패턴
+
+```tsx
+// G7Core 접근 헬퍼
+const G7Core = () => (window as any).G7Core;
+
+export const Button: React.FC<Props> = ({ className = '', ...props }) => {
+  const baseClasses = 'inline-flex items-center justify-center';
+
+  // 외부 className이 baseClasses를 오버라이드할 수 있음
+  const mergedClassName = G7Core()?.style?.mergeClasses?.(baseClasses, className)
+    ?? `${baseClasses} ${className}`;
+
+  return <button className={mergedClassName} {...props} />;
+};
+```
+
+---
+
+## 플러그인 설정 (G7Core.plugin)
+
+플러그인 설정을 조회하는 API입니다. 백엔드에서 전달된 플러그인 설정값을 프론트엔드에서 사용할 수 있습니다.
+
+### API 목록
+
+| 메서드 | 설명 | 반환값 |
+|--------|------|--------|
+| `getSettings(pluginId)` | 플러그인 전체 설정 반환 | `Record<string, any> \| undefined` |
+| `get(pluginId, key, defaultValue?)` | 특정 설정값 반환 | `any` |
+| `getAll()` | 모든 플러그인 설정 반환 | `Record<string, Record<string, any>>` |
+
+### 사용 예시
+
+```typescript
+// 플러그인 전체 설정 조회
+const daumSettings = G7Core.plugin.getSettings('sirsoft-daum_postcode');
+// { display_mode: 'layer', popup_width: 900, popup_height: 600 }
+
+// 특정 설정값 조회
+const displayMode = G7Core.plugin.get('sirsoft-daum_postcode', 'display_mode');
+// 'layer'
+
+// 기본값 지정
+const timeout = G7Core.plugin.get('sirsoft-daum_postcode', 'timeout', 3000);
+// 3000 (설정이 없을 경우)
+
+// 모든 플러그인 설정 조회
+const allPlugins = G7Core.plugin.getAll();
+// { 'sirsoft-daum_postcode': {...}, 'sirsoft-analytics': {...} }
+```
+
+### 컴포넌트에서 사용 패턴
+
+```tsx
+// 주소 검색 컴포넌트
+const AddressInput: React.FC = () => {
+  const displayMode = G7Core.plugin.get('sirsoft-daum_postcode', 'display_mode', 'popup');
+
+  const handleSearch = () => {
+    if (displayMode === 'layer') {
+      // 레이어 모드로 표시
+    } else {
+      // 팝업 모드로 표시
+    }
+  };
+
+  return <Button onClick={handleSearch}>주소 검색</Button>;
+};
+```
+
+---
+
+## 모듈 설정 (G7Core.module)
+
+모듈 설정을 조회하는 API입니다. 백엔드에서 전달된 모듈 설정값을 프론트엔드에서 사용할 수 있습니다.
+
+### API 목록
+
+| 메서드 | 설명 | 반환값 |
+|--------|------|--------|
+| `getSettings(moduleId)` | 모듈 전체 설정 반환 | `Record<string, any> \| undefined` |
+| `get(moduleId, key, defaultValue?)` | 특정 설정값 반환 | `any` |
+| `getAll()` | 모든 모듈 설정 반환 | `Record<string, Record<string, any>>` |
+
+### 사용 예시
+
+```typescript
+// 모듈 전체 설정 조회
+const ecommerceSettings = G7Core.module.getSettings('sirsoft-ecommerce');
+// { default_currency: 'KRW', tax_rate: 10, shipping_methods: ['standard', 'express'] }
+
+// 특정 설정값 조회
+const currency = G7Core.module.get('sirsoft-ecommerce', 'default_currency');
+// 'KRW'
+
+// 기본값 지정
+const taxRate = G7Core.module.get('sirsoft-ecommerce', 'tax_rate', 0);
+// 10
+
+// 모든 모듈 설정 조회
+const allModules = G7Core.module.getAll();
+// { 'sirsoft-ecommerce': {...}, 'sirsoft-board': {...} }
+```
+
+### 컴포넌트에서 사용 패턴
+
+```tsx
+// 가격 표시 컴포넌트
+const PriceDisplay: React.FC<{ price: number }> = ({ price }) => {
+  const currency = G7Core.module.get('sirsoft-ecommerce', 'default_currency', 'KRW');
+  const taxRate = G7Core.module.get('sirsoft-ecommerce', 'tax_rate', 0);
+
+  const priceWithTax = price * (1 + taxRate / 100);
+
+  return (
+    <Span>
+      {priceWithTax.toLocaleString()} {currency}
+    </Span>
+  );
+};
+```
+
+---
+
+## 확장 자산 (G7Core.asset, G7Core.assets)
+
+> **버전**: engine-v1.62.0+
+
+확장(템플릿·모듈·플러그인)이 **자기 자산을 런타임에 불러올 때** 쓰는 API입니다. 확장 번들은
+코어 모듈을 import 할 수 없으므로, 자산 URL 생성과 실패 표면화는 이 전역을 통해 제공됩니다.
+
+구동에 필요한 자산(js·css·웹폰트)은 제3자 CDN 에서 실시간으로 받지 않고 확장이 함께 담아
+`dist/vendor/{라이브러리}/{버전}/` 에서 자체 제공합니다. 자세한 규약은
+[module-assets.md](../extension/module-assets.md)를 참조하세요.
+
+### G7Core.asset — 자산 URL 생성
+
+| 메서드 | 시그니처 | 설명 |
+|--------|----------|------|
+| `template` | `(identifier, path, version?) => string` | 템플릿 자산 URL |
+| `templateDir` | `(identifier, path) => string` | 템플릿 자산 **디렉토리** URL |
+| `module` | `(identifier, path, version?) => string` | 모듈 자산 URL |
+| `plugin` | `(identifier, path, version?) => string` | 플러그인 자산 URL |
+| `convertToCurrentMode` | `(url) => string` | 서버가 확장자 형태로 굳혀 내려준 URL 을 현재 모드로 보정 |
+| `loadScript` | `(url, attrs?, options?) => Promise<void>` | 재시도 계층을 갖춘 스크립트 로더 (출처 게이트 적용) |
+| `loadStylesheet` | `(url, attrs?, options?) => Promise<void>` | 재시도 계층을 갖춘 스타일시트 로더 |
+| `isAllowedScriptSrc` | `(url) => boolean` | 스크립트 URL 이 주입 허용 대상인지 판정 |
+
+`loadScript` 의 `url` 은 레이아웃 `scripts[]` 와 **같은 출처 정책**을 받습니다 — same-origin
+절대 경로이거나 확장이 manifest(`trusted_script_hosts`)로 선언한 신뢰 호스트여야 하며, 그 밖의
+원격 URL 은 reject 됩니다. 로더를 쓸 수 없는 주입(iframe `document.write` 등)은
+`isAllowedScriptSrc` 로 같은 판정을 재사용하세요.
+상세: [security.md](security.md#외부-스크립트-신뢰-출처-허용목록)
+
+`path` 기준이 확장 타입마다 다릅니다. **템플릿은 서버가 `dist/` 를 자동으로 붙이므로 `path` 에
+`dist/` 를 포함하지 않고**, 모듈·플러그인은 확장 루트 기준이라 `dist/` 를 직접 포함합니다.
+서버측 `App\Support\AssetUrl` 과 같은 비대칭입니다.
+
+```javascript
+// 템플릿 — dist/ 를 붙이지 않는다
+G7Core.asset.template('sirsoft-admin_basic', 'vendor/monaco-editor/0.54.0/vs/loader.js');
+
+// 플러그인 — 확장 루트 기준이라 dist/ 를 포함한다
+G7Core.asset.plugin('sirsoft-ckeditor5', 'dist/vendor/ckeditor5/43.3.1/ckeditor5.umd.js');
+
+// 모듈
+G7Core.asset.module('sirsoft-board', 'dist/js/board.js');
+```
+
+### 자산 URL 을 문자열로 조립하지 않습니다
+
+```javascript
+// ❌ 금지 — 확장자를 정적 location 이 가로채는 서버에서 404 가 된다
+const url = '/api/plugins/assets/sirsoft-ckeditor5/dist/vendor/ckeditor5/43.3.1/ckeditor5.umd.js';
+
+// ✅ 올바른 사용
+const url = G7Core.asset.plugin('sirsoft-ckeditor5', 'dist/vendor/ckeditor5/43.3.1/ckeditor5.umd.js');
+```
+
+자산 URL 은 서버 설정(`general.asset_url_mode`)과 정적 게시 상태에 따라 **확장자 형태**
+(`.../ckeditor5.umd.js`)와 **쿼리 형태**(`...?file=...`), **정적 게시본 경로**
+(`/build/ext/{버전}/...`) 중 하나로 해석됩니다. 문자열로 조립하면 그 판정을 건너뛰어, 정규식
+location 이 확장자를 먼저 가로채는 서버에서 그 자산만 조용히 404 가 됩니다.
+
+### templateDir — 디렉토리 접두가 필요한 소비자
+
+AMD 로더나 워커처럼 **디렉토리 접두 뒤에 파일명을 이어 붙이는** 소비자는 `template()` 대신
+`templateDir()` 을 씁니다. `template()` 의 쿼리 형태는 파일 경로를 인코딩해 뒤에 파일명을 이어 붙일 수 없기 때문입니다.
+
+`templateDir()` 은 정적 게시본이 있으면 그 디렉토리, 확장자 없는 모드면 경로를 인코딩하지 않은
+`?file=` 디렉토리(`/api/templates/assets/{id}?file=vendor/.../vs`), 그 밖에는 경로 형태를 돌려줍니다.
+`?file=` 디렉토리 뒤에 `/loader.js` 를 이어 붙이면 그대로 한 파일의 file 값이 됩니다. AMD 로더는 쿼리가 있는
+URL 의 모듈 id 에 `.js` 를 붙이지 않으므로(`…/editor/editor.main`) 템플릿 자산 서빙이 같은 이름의 `.js` 파일을
+찾아 줍니다. 그래도 자산을 끝내 받지 못하는 환경이 있으므로 **소비자는 폴백을 갖춰야 합니다.**
+
+`?file=` 디렉토리는 **이어 붙이기만** 성립합니다. 상대 경로 해석(CSS 의 `url(../x)`, 워커 안 `importScripts('./x')`,
+`new URL(rel, dir + '/')`)은 쿼리 기준으로 풀려 깨지고, 이어 붙인 뒤 `?v=1` 같은 쿼리를 덧붙여도 깨집니다. 상대
+경로로 다른 파일을 찾는 자산은 정적 게시본이 있을 때만 `templateDir()` 로 넘기세요.
+
+```javascript
+loader.config({
+  paths: { vs: G7Core.asset.templateDir('sirsoft-admin_basic', 'vendor/monaco-editor/0.54.0/vs') },
+});
+```
+
+### G7Core.assets — 자산 실패 표면화
+
+로드에 끝내 실패한 자산을 화면 상단 배너로 알리고 [다시 시도] 를 제공합니다. 실패를
+`console.error` 한 줄로 끝내면 사용자에게는 "빈 자리" 로만 나타나고 자체 서버 로그에도 흔적이
+남지 않아 운영자가 원인을 특정할 수 없습니다.
+
+| 메서드 | 시그니처 | 설명 |
+|--------|----------|------|
+| `notifyFailure` | `(failure: AssetFailure) => void` | 실패 등록 (같은 `id` 는 갱신) |
+| `clearFailure` | `(id: string) => void` | 해당 실패 해제 |
+| `clearAll` | `() => void` | 전체 해제 |
+| `getFailures` | `() => AssetFailure[]` | 현재 등록된 실패 목록 |
+| `retryAll` | `() => Promise<void>` | 등록된 실패 전부 재시도 — 각 `retry` 를 순차 await 하므로 완료를 기다리려면 반환값을 await 한다 |
+
+`AssetFailure` 필드:
+
+| 필드 | 타입 | 설명 |
+|------|------|------|
+| `id` | `string` | 중복 누적을 막는 식별자 (필수) |
+| `label` | `string` | 짧은 항목명 — 여러 건 합산 표시에 쓰인다. **사용자 어휘**여야 한다: 내부 구분 키·식별자를 그대로 넘기면 배너에 「module을(를) 불러오지 못했습니다」처럼 해석 불가한 문구가 노출된다 |
+| `message` | `string?` | 사용자에게 보일 안내 문장. 생략하면 `label` 기반 기본 문구 |
+| `retry` | `() => Promise<void> \| void` | 생략하면 [다시 시도] 버튼을 렌더하지 않는다 |
+
+```javascript
+try {
+  await G7Core.asset.loadStylesheet(url, { id: 'my-plugin-css' });
+  G7Core.assets.clearFailure('my-plugin-css');
+} catch (error) {
+  G7Core.assets.notifyFailure({
+    id: 'my-plugin-css',
+    label: '편집기 스타일',
+    retry: () => G7Core.asset.loadStylesheet(url, { id: 'my-plugin-css' }),
+  });
+}
+```
+
+배너는 독립 레이아웃(`extends` 없음)에서도 떠야 하므로 호스트 컴포넌트에 의존하지 않고
+DOM 에 직접 주입됩니다. Toast 와 달리 **사용자가 닫을 때까지 유지**되며 `role="alert"` 를
+갖습니다. `retry` 가 resolve 되면 그 실패는 자동으로 해제되고, reject 되면 배너를 유지한 채
+재시도 실패를 알립니다.
+
+#### 레이아웃 스크립트 실패 id — `layout-script:{id}`
+
+레이아웃 `scripts`(`<script src="…" id="…">`)를 코어가 끝내 불러오지 못하면 코어가 직접 실패를 등록합니다.
+그 `id` 는 **`layout-script:{스크립트 id}`** 입니다(예: `layout-script:daum_postcode_script`). 항목명은 스크립트의
+`label`(없으면 「화면 기능 스크립트」)이며 스크립트 `id` 원문은 안내에 쓰지 않습니다.
+
+같은 SDK 의 실패를 확장도 자기 `notifyFailure` 로 알리면(직접 입력 안내, 임시 입력창 전환 안내 등) 배너에 두 건이 쌓여
+「2개 항목을 불러오지 못했습니다. …」 묶음 문구가 되고 확장의 `message` 가 보이지 않습니다. 확장 안내의 재시도가 같은
+SDK 를 다시 불러온다면, 확장 안내를 띄운 뒤 `getFailures()` 로 이 id 를 찾아 `clearFailure('layout-script:{id}')` 로
+코어 쪽 건을 걷습니다. 코어 건은 확장 안내보다 늦게 올 수 있으므로 확장 안내가 떠 있는 동안 짧게 다시 살핍니다
+(선례: `sirsoft-daum_postcode` 의 `postcodeSdk.ts`).
+
+---
+
+## 방문자 동의 (G7Core.consent)
+
+> **engine-v1.78.0+** 추가
+
+방문자 동의 상태를 읽고 변경을 구독하는 API입니다. 어느 확장이 동의를 관리하는지 몰라도 같은 방법으로 읽습니다. 서버 쪽 동의 제공자 계약은 [동의 제공자](../extension/consent-provider.md)를 참고합니다.
+
+값은 코어 동의 런타임이 들고 있습니다. 런타임은 **사용자 템플릿에서만** 동작합니다. 관리자 화면에서는 `getSnapshot()` 과 `refresh()` 가 `null` 을 반환합니다.
+
+### API 목록
+
+`G7Core.consent` 는 동결된 객체입니다.
+
+| 메서드 | 설명 | 반환값 |
+|--------|------|--------|
+| `getSnapshot()` | 현재 스냅샷의 사본 (`_global.consent` 와 같은 모양). 런타임이 없으면 `null` | `ConsentSnapshot \| null` |
+| `refresh()` | `GET /api/consent` 로 다시 조회해 최신 스냅샷 반환. 런타임이 없으면 `null` | `Promise<ConsentSnapshot \| null>` |
+| `subscribe(listener)` | 컴포넌트 이벤트 `consent:changed` 를 구독 | 구독 해제 함수 |
+
+### 스냅샷 모양
+
+| 필드 | 타입 | 설명 |
+|------|------|------|
+| `contractVersion` | `number` | 계약 버전 (현재 `1`) |
+| `status` | `'unknown' \| 'ready' \| 'none'` | 아래 표 참고 |
+| `categories` | `Record<string, boolean>` | 카테고리별 동의 여부. `necessary`, `functional`, `analytics`, `marketing` 을 항상 포함하고 `necessary` 는 언제나 `true` |
+| `needsRenewal` | `boolean` | 동의 정책이 바뀌어 다시 동의를 받아야 하는지 |
+| `policyVersion` | `string \| null` | 현재 동의 정책 버전 |
+
+| `status` | 의미 | 소비자 판정 |
+|----------|------|-------------|
+| `ready` | 동의 제공자가 답했다 | `categories` 와 `needsRenewal` 로 판정 |
+| `unknown` | 부팅 직후, 재조회 중, 조회 실패, 응답 형식 오류 | **동의하지 않은 것으로 본다** (fail-closed) |
+| `none` | 사이트에 동의 관리 제공자가 없다 | 동의 절차가 없는 사이트로 본다 |
+
+`ready` 가 아니면 `categories` 는 `necessary` 만 `true` 이고 `needsRenewal` 은 `false`, `policyVersion` 은 `null` 입니다.
+
+### 동작
+
+- **재조회 공유**: 조회가 진행 중일 때 `refresh()` 를 다시 부르면 같은 요청을 나눠 씁니다 (저장 버튼 연타 등).
+- **로그인과 로그아웃**: 인증 경계를 넘으면 스냅샷을 `unknown` 으로 비우고 `consent:changed` 를 발행한 뒤 다시 조회합니다. 경계 이전에 출발한 응답은 버립니다. 게스트로 보낸 조회가 로그인 뒤에 도착해 회원의 스냅샷을 덮어쓰지 않게 하기 위해서입니다. 상태가 `none` 이면 비우지 않고 다시 조회만 합니다.
+- **변경 시에만 통지**: 값이 같으면 `_global.consent` 도 `consent:changed` 도 건드리지 않습니다.
+- `refresh()` 는 `_global.consent` 갱신과 `consent:changed` 리스너가 모두 끝난 뒤 resolve 합니다.
+
+### 사용 예시
+
+```typescript
+// 현재 값 읽기 — 관리자 화면이면 null
+const snapshot = G7Core.consent.getSnapshot();
+const marketingAllowed =
+  snapshot?.status === 'ready' && !snapshot.needsRenewal && snapshot.categories.marketing === true;
+
+// 변경 구독 — 반환값은 해제 함수
+const unsubscribe = G7Core.consent.subscribe((next) => {
+  console.log('동의 변경:', next.status, next.categories);
+});
+
+// 동의를 저장한 뒤 다시 조회
+await G7Core.consent.refresh();
+```
+
+React 컴포넌트에서는 최초 값을 `getSnapshot()` 으로 읽고, 이후 변경만 구독합니다.
+
+```tsx
+useEffect(() => {
+  setConsent(G7Core.consent.getSnapshot());
+
+  return G7Core.consent.subscribe((next) => setConsent(next));
+}, []);
+```
+
+### 레이아웃에서 쓰기
+
+- 읽기: `{{_global.consent.categories.analytics}}`, `{{_global.consent.status}}`
+- 재조회: 내장 핸들러 `refreshConsent`. 동의를 저장한 화면이 성공 뒤에 부릅니다. 갱신과 `consent:changed` 리스너가 끝난 뒤 다음 동작으로 넘어가므로, 같은 시퀀스의 토스트는 동기화 이후에 뜹니다. 리스너가 3초(`CONSENT_LISTENER_WAIT_MS`) 안에 끝나지 않으면 더 기다리지 않고 넘어갑니다 — 멈춘 구독자 하나가 다음 조회와 판정 대기를 함께 묶지 않게. 런타임이 없는 화면에서는 아무 일도 하지 않습니다.
+
+```html
+<action handler="refreshConsent"/>
+```
+
+`_global.consent` 는 코어 동의 런타임만 씁니다. 확장이나 레이아웃이 직접 쓰지 않습니다.
+
+---
+
+## 전역 상태 계약 (G7Core.stateContracts)
+
+> **engine-v1.78.0+** 추가
+
+다른 확장이 읽는 전역 상태(`_global.{이름}`)의 소유자, 설명, 모양, 쓰기 허용 주체를 조회하는 읽기 전용 API입니다. 서버가 페이지에 실어 보낸 `G7Config.stateContracts` 를 읽습니다.
+
+계약은 두 가지에서 모입니다.
+
+- **코어 예약 계약**: `consent`, `identityChallenge`, `currentUser`, `settings`, `plugins`, `modules`, `appConfig`
+- **활성 확장의 선언**: 모듈, 플러그인, 템플릿 manifest 의 `state_contracts`
+
+### API 목록
+
+`G7Core.stateContracts` 와 반환하는 계약은 모두 동결되어 있습니다.
+
+| 메서드 | 설명 | 반환값 |
+|--------|------|--------|
+| `get(name)` | 계약 하나. 없으면 `null` | `StateContract \| null` |
+| `list()` | 계약 전부 (이름 → 계약) | `Record<string, StateContract>` |
+| `ownerOf(name)` | 소유자 키. 없으면 `null` | `string \| null` |
+
+### 계약 모양
+
+| 필드 | 타입 | 설명 |
+|------|------|------|
+| `owner` | `string` | 소유자 키: `core`, `module:{id}`, `plugin:{id}`, `template:{id}` |
+| `description` | `Record<string, string>` | 로케일별 설명 |
+| `schema` | `object` | 값의 모양 (JSON Schema 형식) |
+| `writers` | `string[]` | 소유자 외에 쓸 수 있는 주체. `@template` 은 활성 템플릿 |
+
+### 사용 예시
+
+```typescript
+G7Core.stateContracts.ownerOf('consent');
+// 'core'
+
+const contract = G7Core.stateContracts.get('currentUser');
+// { owner: 'core', description: {...}, schema: { type: ['object', 'null'] }, writers: ['@template'] }
+
+Object.keys(G7Core.stateContracts.list());
+// ['consent', 'identityChallenge', 'currentUser', ...]
+```
+
+확장이 계약을 선언하는 방법은 manifest 의 `state_contracts` 항목입니다. 화면 안에서만 쓰는 임시 값은 선언하지 않습니다.
+
+---
+
+## 커스텀 핸들러 Stale State 방지 규칙
+
+> **engine-v1.17.0+** 추가
+
+커스텀 핸들러에서 비동기 작업 후 상태를 사용할 때 발생하는 stale state 문제를 방지하는 규칙입니다.
+
+### await 후 상태 재조회 필수
+
+비동기 작업(API 호출, setTimeout 등) 후에는 캡처된 상태가 오래된 값(stale)일 수 있습니다. **반드시 await 후 최신 상태를 재조회**하세요.
+
+```typescript
+// ❌ 금지: await 전에 캡처한 상태를 await 후에 사용
+const state = G7Core.state.getLocal();
+const currentUi = state.ui || {};
+await someAsyncOperation();  // 이 동안 다른 곳에서 상태가 변경될 수 있음
+G7Core.state.setLocal({ ui: { ...currentUi, loading: false } });  // STALE!
+
+// ✅ 필수: await 후 최신 상태 재조회
+await someAsyncOperation();
+const latestState = G7Core.state.getLocal() || {};  // 재조회
+const latestUi = latestState.ui || {};
+G7Core.state.setLocal({ ui: { ...latestUi, loading: false } });
+```
+
+### 실전 패턴
+
+#### API 호출 후 상태 업데이트
+
+```typescript
+// 복사 중 상태 설정 (await 전)
+const initialState = G7Core.state.getLocal() || {};
+G7Core.state.setLocal({ ui: { ...initialState.ui, isCopying: true } });
+
+try {
+  // API 호출
+  const response = await G7Core.api.post('/api/copy', data);
+
+  // await 후 최신 상태 재조회
+  const latestState = G7Core.state.getLocal() || {};
+  G7Core.state.setLocal({
+    ui: { ...latestState.ui, isCopying: false },
+    form: { ...latestState.form, ...response.data },
+  });
+} catch (error) {
+  // 에러 시에도 최신 상태 재조회
+  const errorState = G7Core.state.getLocal() || {};
+  G7Core.state.setLocal({
+    ui: { ...errorState.ui, isCopying: false, error: true },
+  });
+}
+```
+
+#### 루프 내 await (순차 처리)
+
+```typescript
+// 각 반복에서 최신 상태 조회 (권장)
+for (const file of files) {
+  // 매번 최신 상태 조회
+  const currentState = G7Core.state.getLocal() || {};
+  G7Core.state.setLocal({
+    ui: { ...currentState.ui, uploadProgress: { [file.name]: 0 } },
+  });
+
+  const response = await G7Core.api.upload('/api/upload', file);
+
+  // 업로드 후 최신 상태 재조회
+  const successState = G7Core.state.getLocal() || {};
+  const existingImages = successState.form?.images || [];
+  G7Core.state.setLocal({
+    form: { ...successState.form, images: [...existingImages, response.data] },
+  });
+}
+```
+
+### 왜 이 문제가 발생하는가?
+
+1. **JavaScript 클로저**: 함수가 생성될 때 외부 변수를 캡처합니다.
+2. **React setState 비동기성**: `setLocal` 호출 후 즉시 상태가 반영되지 않습니다.
+3. **비동기 작업 중 상태 변경**: await 중에 사용자가 다른 UI 조작을 할 수 있습니다.
+
+### 관련 엔진 보호 메커니즘
+
+그누보드7 템플릿 엔진은 다음 메커니즘으로 stale state 문제를 완화합니다:
+
+| 메커니즘 | 설명 | 파일 |
+|---------|------|------|
+| `stateRef.current` | useCallback 캐싱 우회 | DynamicRenderer.tsx |
+| `__g7PendingLocalState` | setLocal 후 dispatch 동기화 | G7CoreGlobals.ts |
+| `G7Core.state.getLocal()` | 최신 로컬 상태 조회 | G7CoreGlobals.ts |
+
+**하지만 커스텀 핸들러에서는 개발자가 직접 최신 상태 재조회를 구현해야 합니다.**
+
+### 체크리스트
+
+커스텀 핸들러 작성 시 확인:
+
+```
+□ await 후 상태를 사용하는 모든 곳에서 G7Core.state.getLocal() 재조회
+□ try-catch 블록의 catch에서도 최신 상태 재조회
+□ 루프 내 await 시 각 반복에서 상태 재조회
+□ 모달 컨텍스트인 경우 getParent()도 재조회 고려
+```
+
+---
+
+## 관련 문서
+
+- [고급 API](g7core-api-advanced.md) - 다국어, 액션 실행, 컴포넌트 이벤트, 렌더링 헬퍼, WebSocket, React Hooks
+- [state-management.md](state-management.md) - 전역 상태 관리 상세
+- [components.md](components.md) - 컴포넌트 개발 규칙
+- [data-binding.md](data-binding.md) - 데이터 바인딩 문법
+- [auth-system.md](auth-system.md) - 인증 시스템
+- [responsive-layout.md](responsive-layout.md) - 반응형 레이아웃

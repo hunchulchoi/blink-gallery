@@ -1,0 +1,80 @@
+#!/usr/bin/env php
+<?php
+
+use Illuminate\Foundation\Application;
+use Symfony\Component\Console\Input\ArgvInput;
+
+define('LARAVEL_START', microtime(true));
+
+// Register the Composer autoloader...
+$loader = require __DIR__.'/vendor/autoload.php';
+
+// Register extension (module/plugin) autoload...
+// `test` 명령에서는 여기서 등록하지 않는다 — 실제 테스트는 PHPUnit **자식 프로세스**에서
+// 돌고, 그 프로세스는 tests/bootstrap.php 가 _bundled 기준으로 우선 로드(prepend)한다.
+// 부모 프로세스의 오토로더 등록은 자식에 전파되지 않으므로 그 전제는 그대로 유지된다.
+$isTestCommand = isset($_SERVER['argv'][1]) && $_SERVER['argv'][1] === 'test';
+$extensionAutoloadFile = __DIR__.'/bootstrap/cache/autoload-extensions.php';
+
+if (!$isTestCommand && file_exists($extensionAutoloadFile)) {
+    // CoreServiceProvider 의 중복 등록 방지 플래그는 **실제로 등록하는 이 경로에서만** 세운다.
+    // 등록을 건너뛰면서 플래그만 세우면 CoreServiceProvider 의 등록까지 막혀, 부모 artisan
+    // 프로세스가 확장 오토로더 없이 부팅한다 — 라우트 캐시가 비어 있으면
+    // ModuleRouteServiceProvider 가 확장 라우트 파일을 실행하다 확장 클래스를 못 찾고 죽는다
+    // (캐시가 있으면 라우트 파일을 아예 읽지 않아 오래 가려져 있었다).
+    define('G7_EXTENSION_AUTOLOAD_REGISTERED', true);
+
+    $extensionAutoloads = require $extensionAutoloadFile;
+
+    // PSR-4 네임스페이스 등록
+    if (!empty($extensionAutoloads['psr4'])) {
+        foreach ($extensionAutoloads['psr4'] as $namespace => $paths) {
+            // 경로가 배열인 경우와 문자열인 경우 모두 처리
+            $paths = (array) $paths;
+            foreach ($paths as $path) {
+                $absolutePath = __DIR__.'/'.$path;
+                if (is_dir($absolutePath)) {
+                    $loader->addPsr4($namespace, $absolutePath);
+                }
+            }
+        }
+    }
+
+    // Classmap 파일 로드 (module.php, plugin.php)
+    if (!empty($extensionAutoloads['classmap'])) {
+        foreach ($extensionAutoloads['classmap'] as $file) {
+            $absolutePath = __DIR__.'/'.$file;
+            if (file_exists($absolutePath)) {
+                require_once $absolutePath;
+            }
+        }
+    }
+
+    // Files 로드 (헬퍼 함수 등)
+    if (!empty($extensionAutoloads['files'])) {
+        foreach ($extensionAutoloads['files'] as $file) {
+            $absolutePath = __DIR__.'/'.$file;
+            if (file_exists($absolutePath)) {
+                require_once $absolutePath;
+            }
+        }
+    }
+
+    // Vendor autoloads 로드 (모듈/플러그인의 composer 의존성)
+    if (!empty($extensionAutoloads['vendor_autoloads'])) {
+        foreach ($extensionAutoloads['vendor_autoloads'] as $vendorAutoload) {
+            $absolutePath = __DIR__.'/'.$vendorAutoload;
+            if (file_exists($absolutePath)) {
+                require_once $absolutePath;
+            }
+        }
+    }
+}
+
+// Bootstrap Laravel and handle the command...
+/** @var Application $app */
+$app = require_once __DIR__.'/bootstrap/app.php';
+
+$status = $app->handleCommand(new ArgvInput);
+
+exit($status);

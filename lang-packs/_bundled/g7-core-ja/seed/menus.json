@@ -1,0 +1,83 @@
+{
+  "admin-dashboard": {
+    "name": "ダッシュボード"
+  },
+  "admin-settings": {
+    "name": "環境設定"
+  },
+  "admin-notification-logs": {
+    "name": "通知発送履歴"
+  },
+  "admin-identity-logs": {
+    "name": "本人認証履歴"
+  },
+  "admin-activity-logs": {
+    "name": "アクティビティログ"
+  },
+  "admin-menus": {
+    "name": "メニュー管理"
+  },
+  "admin-users": {
+    "name": "ユーザー管理"
+  },
+  "admin-roles": {
+    "name": "権限管理"
+  },
+  "admin-modules": {
+    "name": "モジュール管理"
+  },
+  "admin-plugins": {
+    "name": "プラグイン管理"
+  },
+  "admin-templates": {
+    "name": "テンプレート管理"
+  },
+  "admin-schedules": {
+    "name": "スケジュール管理"
+  },
+  "admin-member-notifications": {
+    "name": "会員通知ボックス"
+  },
+  "admin-analytics": {
+    "name": "訪問者統計"
+  },
+  "admin-analytics-overview": {
+    "name": "概要"
+  },
+  "admin-analytics-pages": {
+    "name": "ページ"
+  },
+  "admin-analytics-referrers": {
+    "name": "流入経路"
+  },
+  "admin-analytics-environment": {
+    "name": "環境"
+  },
+  "admin-analytics-regions": {
+    "name": "地域"
+  },
+  "admin-analytics-patterns": {
+    "name": "曜日·時間帯"
+  },
+  "admin-analytics-actions": {
+    "name": "検索語·ダウンロード·コンバージョン"
+  },
+  "admin-analytics-realtime": {
+    "name": "リアルタイム"
+  },
+  "admin-analytics-visitors": {
+    "name": "訪問者"
+  },
+  "admin-analytics-bots": {
+    "name": "ボット·クローラー"
+  },
+  "admin-analytics-diagnostics": {
+    "name": "収集診断"
+  },
+  "admin-analytics-privacy": {
+    "name": "情報主体要求"
+  },
+  "admin-analytics-settings": {
+    "name": "設定"
+  }
+}

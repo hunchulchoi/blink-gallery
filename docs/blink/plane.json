@@ -1,0 +1,94 @@
+{
+  "project": "392804f4-3c29-4031-beb6-a001f500d63c",
+  "url": "https://plane.devfor.link/zodiac/projects/392804f4-3c29-4031-beb6-a001f500d63c/issues/",
+  "modules": {
+    "기반 구성": null,
+    "갤러리": null,
+    "댓글·좋아요": null,
+    "한국어 검색": null,
+    "검증·운영": null
+  },
+  "issues": {
+    "G7 기준 커밋 도입": {
+      "id": "b00fee87-0fc0-4ce9-8bbb-f14f8dd937df",
+      "sequence_id": 1,
+      "module": null
+    },
+    "기존 MariaDB·OpenSearch 연결 검증": {
+      "id": "bfd34945-a43e-4c9c-a31a-b069206402c4",
+      "sequence_id": 2,
+      "module": null
+    },
+    "앱·DB 큐 워커 실행 구성": {
+      "id": "38c45c2e-df52-43ae-839c-08d7860af702",
+      "sequence_id": 3,
+      "module": null
+    },
+    "관리자 작성·이미지 관리": {
+      "id": "9a9f9a3c-5931-473a-b625-0f48b09a23bc",
+      "sequence_id": 4,
+      "module": null
+    },
+    "반응형 목록·카테고리": {
+      "id": "4cfd5940-da6e-4c3b-8a17-b3fd1e46fd79",
+      "sequence_id": 5,
+      "module": null
+    },
+    "상세·이미지 확대": {
+      "id": "6bd20386-13e0-4477-a565-5b7c30971e8e",
+      "sequence_id": 6,
+      "module": null
+    },
+    "회원·비회원 댓글 및 스팸 방지": {
+      "id": "40a3deee-4950-42c4-8a7a-504502f10d97",
+      "sequence_id": 7,
+      "module": null
+    },
+    "회원 좋아요·취소": {
+      "id": "13d54fa6-7b52-4f6b-9a60-ea5ef9eeedbf",
+      "sequence_id": 8,
+      "module": null
+    },
+    "Scout OpenSearch 플러그인": {
+      "id": "7da7d552-bdeb-45c6-93a2-d7e2aadd7af2",
+      "sequence_id": 9,
+      "module": null
+    },
+    "Nori·검색 매핑": {
+      "id": "a8f66af1-bbca-4305-ae77-46d75d1cd561",
+      "sequence_id": 10,
+      "module": null
+    },
+    "검색 UI·권한 검증": {
+      "id": "788cacbb-bbbb-41ee-98e0-d4d80a45167e",
+      "sequence_id": 11,
+      "module": null
+    },
+    "변경 동기화·재시도·재색인": {
+      "id": "7580a68b-38df-4c5a-b931-ce1666c7d029",
+      "sequence_id": 12,
+      "module": null
+    },
+    "기능·권한 통합 테스트": {
+      "id": "d940a65e-49e7-42d0-82cd-9967a75f59d9",
+      "sequence_id": 13,
+      "module": null
+    },
+    "모바일 화면 검증": {
+      "id": "1751344a-4733-4497-b2b4-4e042e45b0b3",
+      "sequence_id": 14,
+      "module": null
+    },
+    "장애 복구·운영 문서": {
+      "id": "1b9ff956-fa86-4bd8-a711-c8e3fea6ede1",
+      "sequence_id": 15,
+      "module": null
+    }
+  },
+  "pages": {
+    "requirements": "9149ca9f-954c-4669-a475-82c328d126b5",
+    "architecture": "356e053a-a74b-4226-9f3c-87033bc8ed0a",
+    "operations": "f5866113-8dcb-4d67-843d-1293daec150c",
+    "progress": "4d47f0c3-7936-45aa-9da0-eaad90ac800e"
+  }
+}

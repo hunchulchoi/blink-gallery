@@ -1,0 +1,793 @@
+{
+  "title": "ショッピングモール環境設定",
+  "description": "ショッピングモールの基本環境を設定します。",
+  "unsaved_tab_modal": {
+    "title": "保存されていない変更",
+    "message": "このタブで変更した内容はまだ保存されていません。別のタブに移動すると変更内容は破棄され、保存済みの値に戻ります。",
+    "btn_stay": "このタブにとどまる",
+    "btn_leave": "保存せずに移動"
+  },
+  "tabs": {
+    "basic_info": "基本情報",
+    "language_currency": "言語/通貨",
+    "seo": "SEO設定",
+    "order_settings": "注文設定",
+    "claim": "クレーム",
+    "shipping": "配送設定",
+    "review_settings": "レビュー設定",
+    "notification_definitions": "通知設定",
+    "identity_policies": "本人認証ポリシー",
+    "mileage": "マイレージ",
+    "privacy_retention": "個人情報の保有期間"
+  },
+  "save_success": "設定が保存されました。",
+  "save_error": "設定の保存に失敗しました。",
+  "validation_error": "入力内容を確認してください。",
+  "basic_info": {
+    "shop_info": {
+      "title": "ショッピングモール情報",
+      "description": "ショッピングモールの基本情報を設定します。",
+      "shop_name": "ショッピングモール名",
+      "shop_name_placeholder": "ショッピングモール名を入力してください",
+      "route_path": "ルートパス",
+      "no_route": "ルートパスを使用しません。（ショッピングモールのみ単独運営する場合）"
+    },
+    "business_info": {
+      "title": "事業者情報",
+      "description": "事業者登録情報を入力します。",
+      "company_name": "商号（会社名）",
+      "company_name_placeholder": "会社名を入力してください",
+      "business_number": "事業者番号",
+      "ceo_name": "代表者名",
+      "ceo_name_placeholder": "代表者名を入力してください",
+      "business_type": "業態",
+      "business_type_placeholder": "例：卸売、小売",
+      "business_category": "種目",
+      "business_category_placeholder": "例：電子商取引",
+      "address": "事業場所住所",
+      "zipcode": "郵便番号",
+      "search_address": "住所検索",
+      "base_address": "基本住所",
+      "detail_address": "詳細住所",
+      "phone": "代表電話番号",
+      "fax": "代表ファックス番号",
+      "email": "代表メール",
+      "email_id_placeholder": "メールアドレス",
+      "email_domain_placeholder": "ドメイン",
+      "email_domain_direct": "直接入力",
+      "email_domain_select": "メールドメインの選択",
+      "privacy_officer": "個人情報保護責任者",
+      "privacy_officer_placeholder": "個人情報保護責任者名",
+      "privacy_officer_email": "個人情報保護責任者メール",
+      "privacy_officer_email_placeholder": "privacy@example.com",
+      "mail_order_number": "通信販売業申告番号",
+      "mail_order_number_placeholder": "第2024-ソウル江南-12345号",
+      "telecom_number": "付加通信事業者番号",
+      "telecom_number_placeholder": "付加通信事業者番号",
+      "postcode_plugin_required": "Daum郵便番号プラグインがインストールされていないか無効化されています。管理者＞プラグインで有効化してください。"
+    },
+    "public_asset_storage": {
+      "title": "公開アセットストレージ",
+      "description": "商品・カテゴリ・レビュー画像など、このモジュールの完全公開アセットの保存ディスクを設定します。",
+      "disk": "公開アセットディスク",
+      "follow_core": "コア設定に従う",
+      "help": "このモジュールだけ別のディスクを使う場合に選択します。空にするとコア環境設定の公開アセットストレージ設定に従います。",
+      "unavailable": "保存したディスク({disk})が現在使用できないため、画像をストリーミングで提供しています。別のディスクを使用するには、新たに選択して保存してください。"
+    },
+    "inquiry_settings": {
+      "title": "お問い合わせ掲示板設定",
+      "description": "商品お問い合わせ機能を設定します。",
+      "module_not_installed": "掲示板モジュール有効化後に利用できます。"
+    }
+  },
+  "language_currency": {
+    "language_settings": {
+      "title": "言語/通貨",
+      "description": "ショッピングモールの基本言語および通貨を設定します。",
+      "default_currency": "基本通貨",
+      "currency_change_warning": "最初の商品登録後は変更できません。"
+    },
+    "exchange_settings": {
+      "title": "為替/通貨設定",
+      "description": "KRW 1,000基準の為替レートおよび通貨別の切り捨て基準を設定します。",
+      "add_currency": "通貨追加",
+      "currency_code": "通貨コード",
+      "currency_name": "通貨名",
+      "exchange_rate": "為替レート",
+      "rounding_unit": "切り捨て単位",
+      "rounding_method": "切り捨て方式",
+      "decimal_places": "小数点以下の桁数",
+      "actions": "管理",
+      "delete": "削除",
+      "base_currency": "基本通貨",
+      "rounding_units": {
+        "1": "1（一の位）",
+        "10": "10（十の位）",
+        "100": "100（百の位）",
+        "0_1": "0.1（小数点第一位）",
+        "0_01": "0.01（小数点第二位）"
+      },
+      "rounding_methods": {
+        "floor": "切り捨て",
+        "round": "四捨五入",
+        "ceil": "切り上げ"
+      },
+      "default_label": "基本通貨",
+      "currencies": {
+        "KRW": "KRW（ウォン）",
+        "KRW_default": "KRW（ウォン）（デフォルト通貨）",
+        "USD": "USD（ドル）",
+        "JPY": "JPY（円）",
+        "CNY": "CNY（人民元）",
+        "EUR": "EUR（ユーロ）"
+      },
+      "new_currency": {
+        "title": "新しい通貨を追加",
+        "code_placeholder": "例：GBP",
+        "name_placeholder": "通貨名"
+      },
+      "edit_currency": {
+        "title": "通貨を編集"
+      },
+      "edit": "編集",
+      "duplicate_currency_error": "既に登録された通貨コードです。",
+      "locales": "使用言語",
+      "locales_placeholder": "言語選択",
+      "locales_hint": "会員登録時にブラウザの言語がこの通貨の言語と一致する場合、その通貨がデフォルトの決済通貨として指定されます。",
+      "currency_symbol": "記号",
+      "symbol_placeholder": "₩",
+      "base_unit": "基準単位",
+      "base_unit_equals": "単位 =",
+      "base_unit_hint": "この通貨が基本通貨の場合、為替レート入力の基準となる単位です。(例: 円 = 1,000 / ドル = 1)"
+    },
+    "rate_provider": {
+      "label": "為替レート提供者",
+      "manual": "直接入力",
+      "managed_badge": "自動管理",
+      "manual_badge": "手動管理",
+      "last_updated": "最終更新",
+      "settings": "提供者設定",
+      "auth_key_required": "認証キーを入力すると自動管理が開始されます。",
+      "unsupported_base": "基本通貨がサポートされていないため、為替レートを直接入力する必要があります。",
+      "auto_manage_disabled": "提供者設定で為替レート自動管理を有効にしてください。"
+    }
+  },
+  "order_settings": {
+    "default_pg_provider": {
+      "title": "デフォルトPG社設定",
+      "description": "決済処理に使用するデフォルトPG社を選択します。",
+      "not_installed": "PGプラグインをインストールすると選択できます。",
+      "select": "PG社を選択"
+    },
+    "payment_methods": {
+      "title": "決済方法設定",
+      "description": "使用する決済方法を設定し、優先順位を指定します。",
+      "timing_order_placed": "注文受付時",
+      "timing_payment_complete": "決済完了時",
+      "timing_none": "在庫を差し引かない",
+      "stock_deduction_timing": "在庫差し引き時点",
+      "min_order_amount": "最小注文金額",
+      "is_active": "使用有無",
+      "orphaned_badge": "プラグイン未インストール",
+      "orphaned_pg_badge": "指定PG削除済み",
+      "internal_only_badge": "顧客選択不可",
+      "remove_orphaned": "削除",
+      "pg_provider": "PG社",
+      "pg_use_default": "デフォルトPG",
+      "pg_not_required": "PG不要",
+      "pg_not_installed": "PG未インストール",
+      "pg_select_first": "PG社をまず選択してください",
+      "mileage_deduction_timing": "マイレージ差し引き時点",
+      "mileage_deduction_timing_disabled_hint": "マイレージ使用がオフになっているため、差し引き時点が適用されません。",
+      "pg_fixed": "PG 固定"
+    },
+    "bank_accounts": {
+      "title": "無通帳口座番号設定",
+      "description": "無通帳振込に使用する口座情報を管理します。",
+      "manage_banks": "銀行管理",
+      "add_account": "口座を追加",
+      "bank": "銀行",
+      "account_number": "口座番号",
+      "account_number_placeholder": "口座番号を入力してください",
+      "account_holder": "口座名義人",
+      "account_holder_placeholder": "口座名義人を入力してください",
+      "is_default": "デフォルト",
+      "is_active": "使用",
+      "empty": "登録された口座がありません。"
+    },
+    "bank_management": {
+      "modal_title": "銀行管理",
+      "code": "銀行コード",
+      "code_placeholder": "例：004",
+      "name": "銀行名",
+      "name_placeholder": "銀行名を入力してください",
+      "name_ko": "日本語名",
+      "name_ko_placeholder": "例：国民銀行",
+      "name_en": "英文名",
+      "name_en_placeholder": "例：Kookmin Bank",
+      "add_bank": "銀行を追加",
+      "confirm": "確認",
+      "delete": "削除",
+      "empty": "登録された銀行がありません。",
+      "saving": "保存中...",
+      "validation_error": "入力内容を確認してください。"
+    },
+    "cancellable_statuses": {
+      "title": "キャンセル可能ステータス",
+      "description": "ユーザーおよび管理者が注文をキャンセルできる注文ステータスを設定します。",
+      "label": "キャンセル可能注文ステータス",
+      "hint": "選択したステータスの注文のみキャンセルできます。デフォルト値（注文待機、決済待機、決済完了）は常にキャンセル可能です。",
+      "placeholder": "キャンセル可能ステータスを選択してください"
+    },
+    "confirmable_statuses": {
+      "title": "購入確定可能ステータス",
+      "description": "ユーザーが購入を確定できる注文オプションステータスを設定します。",
+      "label": "購入確定可能注文ステータス",
+      "hint": "選択したステータスの注文オプションのみ購入を確定できます。",
+      "placeholder": "購入確定可能ステータスを選択してください"
+    },
+    "auto_cancel": {
+      "title": "注文自動キャンセル",
+      "description": "入金待機ステータス注文の自動キャンセルおよび入金期限を設定します。",
+      "toggle_label": "注文自動キャンセル",
+      "toggle_description": "入金待機ステータスの注文を指定期間後に自動的にキャンセルします。",
+      "toggle_hint": "無効化すると入金待機注文は自動キャンセルされません。",
+      "days_prefix": "入金待機ステータスの注文は注文日を含めて",
+      "days_suffix": "日後に自動キャンセルされます。",
+      "pending_minutes_prefix": "決済画面まで進んだものの決済が完了しなかった注文は",
+      "pending_minutes_suffix": "分後に自動キャンセルされます。",
+      "pending_minutes_hint": "0 にするとこの区分は自動キャンセルしません。最大 20160 分（14日）。"
+    },
+    "cart_expiry": {
+      "title": "カート有効期間",
+      "description": "カートに入れられた商品の自動削除期間を設定します。",
+      "prefix": "カート内の商品は",
+      "suffix": "日後に自動削除されます。"
+    },
+    "stock_management": {
+      "title": "在庫管理",
+      "description": "在庫関連のグローバルポリシーを設定します。",
+      "restore_on_cancel": "注文キャンセル時の在庫復元",
+      "restore_on_cancel_description": "注文がキャンセルされると、差し引かれた在庫を自動的に復元します。",
+      "restore_on_cancel_hint": "返品·交換処理時にも適用されます。"
+    },
+    "cash_receipt": {
+      "title": "現金領収証",
+      "description": "現金領収証の発行プロバイダーと配送料の課税方式を設定します。",
+      "provider_label": "現金領収証プロバイダー",
+      "provider_none": "(未使用)",
+      "provider_not_installed": "決済プラグインを有効化すると、発行プロバイダーを選択できます。",
+      "provider_help": "決済に使用するPGとは別に選択できます。",
+      "shipping_fee_tax_label": "配送料の課税方式",
+      "shipping_fee_tax_proportional": "按分 (デフォルト)",
+      "shipping_fee_tax_taxable": "全額課税",
+      "shipping_fee_tax_follow_main_item": "主要な財貨基準",
+      "shipping_fee_tax_help": "按分は、課税·非課税商品の金額比率で配送料を分割します。",
+      "self_issue_label": "自進発行の使用",
+      "self_issue_help": "購入者が申請していない無通帳入金建も自動で発行します (所得控除用専用)。",
+      "self_issue_mandatory_help": "現金領収証の義務発行業種は、購入者が申請しなくても発行義務があります。該当業種であればオンにしてください。",
+      "self_issue_mandatory_link": "国税庁の義務発行業種案内"
+    }
+  },
+  "claim": {
+    "title": "クレーム設定",
+    "reason_tabs": {
+      "exchange": "交換理由",
+      "return": "返品理由",
+      "refund": "返金理由"
+    },
+    "refund_reasons": {
+      "section_title": "返金理由管理",
+      "add_button": "理由追加",
+      "empty": "登録された返金理由がありません。",
+      "columns": {
+        "code": "コード",
+        "name": "理由名",
+        "fault_type": "帰責区分",
+        "is_user_selectable": "顧客選択",
+        "is_active": "有効",
+        "actions": "管理"
+      },
+      "form": {
+        "code": "理由コード",
+        "code_placeholder": "英小文字、アンダースコア（例：order_mistake）",
+        "name": "理由名",
+        "name_ko_placeholder": "理由名",
+        "fault_type": "帰責区分",
+        "fault_types": {
+          "customer": "顧客帰責",
+          "seller": "販売者帰責",
+          "carrier": "配送業者帰責"
+        },
+        "is_user_selectable": "顧客選択可能",
+        "cancel": "キャンセル",
+        "save": "追加"
+      },
+      "confirm_delete": "この返金理由を削除してよろしいですか？",
+      "validation": {
+        "code_required": "コードを入力してください",
+        "code_format": "コードは英小文字で始まり、英小文字・数字・単語間のアンダースコア(_)のみ使用できます — 連続アンダースコア(__)と末尾のアンダースコアは不可(例: size_mismatch)",
+        "code_length": "コードは50文字以内で入力してください",
+        "code_duplicate": "同じコードの理由がすでにあります — 別のコードを入力してください",
+        "name_required": "理由名を入力してください"
+      }
+    },
+    "policy": {
+      "days_unit": "日",
+      "images_unit": "枚",
+      "requestable": {
+        "title": "申請可能条件",
+        "description": "顧客が交換·返品·キャンセル·返金を申請できる商品ステータスと期間を設定します。",
+        "placeholder": "ステータスを選択してください",
+        "exchange_label": "交換申請可能ステータス",
+        "exchange_hint": "このステータスの商品のみ交換申請ボタンが表示され、申請が受け付けられます。",
+        "return_label": "返品申請可能ステータス",
+        "return_hint": "このステータスの商品のみ返品申請ボタンが表示され、申請が受け付けられます。",
+        "instant_cancel_label": "自動遷移の対象ステータス",
+        "instant_cancel_hint": "このステータスの商品も返金申請書を作成し、承認・返金完了まで自動的に進めます。口座返金の手段は承認で止まり、運営者が送金後に完了します。",
+        "refund_request_label": "返金申請可能ステータス",
+        "refund_request_hint": "このステータスの商品は返金申請書で受け付けられ、管理者承認後に返金されます。",
+        "request_period_days_label": "申請可能期間",
+        "request_period_days_hint": "配送完了（または購入確定）後、この期間を経過すると交換·返品を申請できません。"
+      },
+      "charge": {
+        "title": "追加決済",
+        "description": "交換往復配送料·オプション差額などのクレーム追加請求をどのような方式と手段で受け取るかを設定します。",
+        "methods_label": "許可請求方式",
+        "methods_placeholder": "請求方式を選択してください",
+        "methods_hint": "顧客が申請書で選択できる請求方式です。選択しない方式は申請画面に表示されません。",
+        "payment_methods_label": "追加決済方法",
+        "payment_methods_placeholder": "決済方法を選択してください",
+        "payment_methods_hint": "クレーム追加決済に使用できる決済方法です。ポイント決済は会員のみ使用できます。"
+      },
+      "auto_approve": {
+        "title": "自動承認",
+        "description": "管理者確認なしに申請を自動承認する条件を設定します。",
+        "zero_charge_label": "追加請求なし自動承認",
+        "zero_charge_hint": "追加請求額のない交換·返品申請を受け付け直後に承認します。",
+        "after_payment_label": "追加決済完了後自動承認",
+        "after_payment_hint": "顧客が追加決済を完了すると、自動的に承認ステータスに移行します。",
+        "refund_request_label": "返金申請自動承認",
+        "refund_request_hint": "受け付けられた返金申請書を自動的に承認ステータスに移行します。返金実行は別途です。",
+        "refund_statuses_label": "自動承認の対象ステータス",
+        "refund_statuses_hint": "自動承認がオンのとき、どの商品ステータスの申請書を自動で承認するかを選びます。申請書の商品が一つでも対象外なら全件を運営者が承認します。",
+        "refund_payment_methods_label": "返金自動承認の対象決済手段",
+        "refund_payment_methods_hint": "ここで選んだ決済手段の返金だけが人手を介さず自動で進みます。一覧にない決済手段(銀行振込·仮想口座など)は決済完了の商品でも返金申請の状態で止まり、運営者が承認したうえで[返金する]で送金を完了します。この一覧は自動承認トグルとは無関係に常に適用されます。",
+        "refund_payment_methods_pg_badge": "PG即時返金"
+      },
+      "attachment": {
+        "title": "添付画像",
+        "description": "顧客が申請書にアップロードできる画像の枚数と容量を設定します。",
+        "max_images_label": "最大添付枚数",
+        "max_images_hint": "申請画面の案内文とサーバー拒否がこの値に従います。",
+        "image_max_size_kb_label": "画像最大容量",
+        "image_max_size_kb_hint": "1枚あたりの最大容量です。1MB = 1024KB。"
+      },
+      "complete_defaults": {
+        "title": "完了処理デフォルト値",
+        "description": "返品完了·交換完了へ移行する際に開く完了処理モーダルの初期選択値です。",
+        "notice": "ここで設定した値はモーダルの初期選択値に過ぎません。実際の在庫復元と返金申請書受付は、完了処理モーダルで個別に確定されます。",
+        "create_refund_request_label": "返金申請書受付",
+        "create_refund_request_hint": "モーダルの「今すぐ受付」をデフォルト選択にします。",
+        "restore_stock_label": "在庫復元",
+        "restore_stock_hint": "モーダルの個別在庫復元チェックをデフォルト選択にします。"
+      },
+      "advance_exchange": {
+        "title": "先交換",
+        "description": "新しい商品を先に送信し、既存の商品は後に受け取る交換です。有効にすると、交換詳細に[先交換に変換]が表示されます。",
+        "enabled_label": "先交換を使用",
+        "enabled_hint": "無効にすると、新しく変換することができません。既に先交換である申請書はそのまま進行されます。",
+        "due_days_label": "既存商品返送期限",
+        "due_days_hint": "新商品発送日から計算されます。期限を過ぎると管理者に一度通知されます。"
+      }
+    },
+    "exchange_reasons": {
+      "section_title": "交換理由管理",
+      "add_button": "理由追加",
+      "empty": "登録されている交換理由がありません。",
+      "columns": {
+        "code": "コード",
+        "name": "理由名",
+        "fault_type": "帰責区分",
+        "is_user_selectable": "顧客選択",
+        "is_active": "有効",
+        "actions": "管理"
+      },
+      "form": {
+        "code": "理由コード",
+        "code_placeholder": "英小文字、アンダースコア（例：order_mistake）",
+        "name": "理由名",
+        "name_ko_placeholder": "理由名",
+        "fault_type": "帰責区分",
+        "fault_types": {
+          "customer": "顧客帰責",
+          "seller": "販売者帰責",
+          "carrier": "配送業者帰責"
+        },
+        "is_user_selectable": "顧客選択可能",
+        "cancel": "キャンセル",
+        "save": "追加"
+      },
+      "confirm_delete": "この交換理由を削除してよろしいですか？",
+      "validation": {
+        "code_required": "コードを入力してください",
+        "code_format": "コードは英小文字で始まり、英小文字・数字・単語間のアンダースコア(_)のみ使用できます — 連続アンダースコア(__)と末尾のアンダースコアは不可(例: size_mismatch)",
+        "code_length": "コードは50文字以内で入力してください",
+        "code_duplicate": "同じコードの理由がすでにあります — 別のコードを入力してください",
+        "name_required": "理由名を入力してください"
+      }
+    },
+    "return_reasons": {
+      "section_title": "返品理由管理",
+      "add_button": "理由追加",
+      "empty": "登録されている返品理由がありません。",
+      "columns": {
+        "code": "コード",
+        "name": "理由名",
+        "fault_type": "帰責区分",
+        "is_user_selectable": "顧客選択",
+        "is_active": "有効",
+        "actions": "管理"
+      },
+      "form": {
+        "code": "理由コード",
+        "code_placeholder": "英小文字、アンダースコア（例：order_mistake）",
+        "name": "理由名",
+        "name_ko_placeholder": "理由名",
+        "fault_type": "帰責区分",
+        "fault_types": {
+          "customer": "顧客帰責",
+          "seller": "販売者帰責",
+          "carrier": "配送業者帰責"
+        },
+        "is_user_selectable": "顧客選択可能",
+        "cancel": "キャンセル",
+        "save": "追加"
+      },
+      "confirm_delete": "この返品理由を削除してよろしいですか？",
+      "validation": {
+        "code_required": "コードを入力してください",
+        "code_format": "コードは英小文字で始まり、英小文字・数字・単語間のアンダースコア(_)のみ使用できます — 連続アンダースコア(__)と末尾のアンダースコアは不可(例: size_mismatch)",
+        "code_length": "コードは50文字以内で入力してください",
+        "code_duplicate": "同じコードの理由がすでにあります — 別のコードを入力してください",
+        "name_required": "理由名を入力してください"
+      }
+    }
+  },
+  "shipping": {
+    "title": "配送設定",
+    "description": "配送関連の設定を管理します。",
+    "basic": {
+      "title": "基本配送設定",
+      "description": "基本配送国および海外配送設定を管理します。",
+      "default_country": "基本国",
+      "default_country_hint": "新しい配送ポリシー登録時にデフォルトで追加される国",
+      "international_shipping": "海外配送使用",
+      "international_shipping_description": "海外配送機能を有効化します"
+    },
+    "countries": {
+      "title": "配送可能国",
+      "description": "配送可能な国を設定します。",
+      "add": "国追加",
+      "country_code": "国コード",
+      "country_code_placeholder": "例：KR",
+      "country_name": "国名",
+      "is_active": "使用",
+      "actions": "管理",
+      "delete": "削除",
+      "edit": "編集",
+      "empty": "登録された配送国がありません。",
+      "duplicate_error": "既に登録されている国コードです。",
+      "default_badge": "デフォルト"
+    },
+    "types": {
+      "section_title": "配送タイプ管理",
+      "add_button": "タイプ追加",
+      "empty": "登録された配送タイプがありません。",
+      "columns": {
+        "code": "コード",
+        "name": "タイプ名",
+        "category": "カテゴリー",
+        "is_active": "有効",
+        "actions": "管理"
+      },
+      "form": {
+        "code": "タイプコード",
+        "code_placeholder": "英小文字、アンダースコア（例：express_delivery）",
+        "name": "タイプ名",
+        "name_ko_placeholder": "配送タイプ名",
+        "category": "カテゴリー",
+        "cancel": "キャンセル",
+        "save": "追加"
+      },
+      "categories": {
+        "domestic": "国内配送",
+        "international": "海外配送",
+        "other": "その他"
+      },
+      "confirm_delete": "この配送タイプを削除してよろしいですか？",
+      "validation": {
+        "code_required": "コードを入力してください",
+        "name_required": "タイプ名を入力してください"
+      }
+    },
+    "carriers": {
+      "section_title": "配送業者管理",
+      "add_button": "配送業者追加",
+      "empty": "登録された配送業者がありません。",
+      "columns": {
+        "code": "コード",
+        "name": "配送業者名",
+        "type": "タイプ",
+        "tracking_url": "追跡URL",
+        "is_active": "有効",
+        "actions": "管理"
+      },
+      "form": {
+        "code": "配送業者コード",
+        "code_placeholder": "英小文字、数字、ハイフン（例：cj、fedex）",
+        "name": "配送業者名",
+        "type": "タイプ",
+        "type_domestic": "国内",
+        "type_international": "国際",
+        "tracking_url": "追跡URL",
+        "tracking_url_placeholder": "https://example.com/track?no={tracking_number}",
+        "tracking_url_help": "{tracking_number}は送り状番号に置き換えられます。",
+        "cancel": "キャンセル",
+        "save": "保存",
+        "name_ko_placeholder": "配送会社名"
+      },
+      "created": "配送業者が登録されました。",
+      "updated": "配送業者が編集されました。",
+      "deleted": "配送業者が削除されました。",
+      "confirm_delete": "この配送業者を削除してもよろしいですか？",
+      "validation": {
+        "code_required": "コードを入力してください",
+        "name_required": "配送業者名を入力してください"
+      }
+    },
+    "remote_area": {
+      "title": "離島配送料金デフォルト設定",
+      "description": "離島地域の配送料金デフォルト値を設定します。",
+      "enable": "離島追加配送料の使用",
+      "remote_extra_fee": "離島追加配送料",
+      "island_extra_fee": "沖縄・離島追加配送料"
+    },
+    "modal": {
+      "disable_international": {
+        "title": "海外配送無効化の確認",
+        "message": "海外配送を無効化すると、デフォルト国以外のすべての国が無効になります。続行してもよろしいですか？",
+        "confirm": "確認",
+        "cancel": "キャンセル"
+      }
+    }
+  },
+  "seo": {
+    "meta_settings": {
+      "title": "メタタグ設定",
+      "description": "各ページのメタタグを設定します。変数を使用して動的に設定できます。",
+      "main_page": "メインページ",
+      "category_page": "カテゴリー",
+      "search_page": "検索結果",
+      "product_page": "商品詳細ページ",
+      "shop_index_page": "ショップメイン",
+      "meta_title": "Title",
+      "meta_description": "Description",
+      "available_variables": "使用可能な変数",
+      "main_description_placeholder": "メインページの説明",
+      "category_description_placeholder": "カテゴリーページの説明",
+      "search_description_placeholder": "検索結果ページの説明",
+      "product_description_placeholder": "商品詳細ページの説明",
+      "shop_index_description_placeholder": "ショップメインページの説明"
+    },
+    "seo_friendly": {
+      "title": "検索エンジン対応ページ設定",
+      "description": "検索エンジンに対応したページを提供します。",
+      "provide_pages": "検索エンジン対応ページを提供する項目",
+      "site_main": "サイトメイン",
+      "category": "カテゴリー",
+      "search_result": "検索結果",
+      "product_detail": "商品詳細ページ",
+      "shop_index": "ショップメイン",
+      "clearing_cache": "削除中...",
+      "clear_cache_confirm_title": "SEOキャッシュ削除",
+      "clear_cache_confirm": "SEOキャッシュをすべて削除してもよろしいですか？削除後、ボットが再度訪問するときにキャッシュが再生成されます。",
+      "clear_cache_success": "SEOキャッシュが正常に削除されました。",
+      "clear_cache_failed": "SEOキャッシュの削除に失敗しました。",
+      "user_agent_management": "検索エンジンUser-Agent管理",
+      "user_agent_description": "検索エンジン対応ページを提供するUser-Agentを管理します。",
+      "user_agent_placeholder": "User-Agentを入力（例：Googlebot）",
+      "cache_management": "検索エンジン対応ページキャッシュ管理",
+      "cache_description": "検索エンジン対応ページのキャッシュを管理します。",
+      "current_cache_size": "現在のキャッシュサイズ：",
+      "clear_cache": "キャッシュ削除"
+    }
+  },
+  "review_settings": {
+    "title": "レビュー設定",
+    "description": "商品レビュー関連の設定を管理します。",
+    "write_deadline_days_label": "レビュー作成可能期間",
+    "write_deadline_days_hint": "購入確定後、レビューを作成できる期間",
+    "days_unit": "日",
+    "max_images_label": "最大画像数",
+    "max_images_hint": "レビュー1件あたりの添付可能な画像数（0=画像不可）",
+    "images_unit": "枚",
+    "max_image_size_mb_label": "画像最大容量",
+    "max_image_size_mb_hint": "アップロード可能な画像ファイルの最大容量"
+  },
+  "notification_definitions": {
+    "title": "通知設定",
+    "description": "チャネル別のEコマース通知テンプレートを管理します。",
+    "channel_management": "通知チャネル管理",
+    "active": "有効化",
+    "inactive": "無効化",
+    "default_badge": "基本",
+    "btn_edit": "編集",
+    "btn_reset": "デフォルトに復元",
+    "btn_activate": "有効化",
+    "btn_deactivate": "無効化",
+    "toggle_success": "通知の有効状態が変更されました。",
+    "reset_success": "通知設定がデフォルトに復元されました。",
+    "reset_failed": "通知設定の復元に失敗しました。",
+    "reset_modal": {
+      "title": "デフォルトに復元",
+      "confirm_message": "この通知のすべてのチャネルテンプレートをデフォルトに復元します。",
+      "warning_message": "保存されたタイトル/本文/受信者設定がすべて削除され、復旧できません。",
+      "target_label": "復元対象:",
+      "btn_confirm": "復元",
+      "btn_confirming": "復元中..."
+    },
+    "no_template_for_channel": "このチャネルのテンプレートはありません。",
+    "body_preview": "本文プレビュー",
+    "save_success": "通知設定が保存されました。",
+    "save_error": "通知設定の保存に失敗しました。",
+    "types": {
+      "order_confirmed": "注文確認",
+      "order_shipped": "配送開始",
+      "order_completed": "購入確定",
+      "order_cancelled": "注文キャンセル",
+      "new_order_admin": "新規注文(管理者)",
+      "inquiry_received": "商品問い合わせ受け取り(管理者)",
+      "inquiry_replied": "商品問い合わせ回答",
+      "mileage_expiring_soon": "マイレージ失効予定",
+      "order_pending_deposit": "銀行振込のご案内",
+      "order_delivered": "配送完了"
+    },
+    "btn_search": "検索",
+    "btn_reset_filter": "初期化",
+    "search_placeholder": "検索キーワードを入力してください",
+    "search_type_all": "すべて",
+    "search_type_subject": "タイトル",
+    "search_type_body": "本文",
+    "total_count": "合計{{count}}件",
+    "per_page_label": "ページあたり",
+    "empty_message": "登録された通知設定がありません。",
+    "empty_no_results": "検索結果がありません。",
+    "edit_modal": {
+      "title": "通知テンプレート編集",
+      "type_label": "タイプ:",
+      "channel_label": "チャネル:",
+      "subject": "タイトル",
+      "body": "本文",
+      "variables_title": "使用可能な変数",
+      "btn_preview": "プレビュー",
+      "validation_error": "入力情報を確認してください。",
+      "is_active_label": "有効化"
+    },
+    "preview_modal": {
+      "title": "通知プレビュー",
+      "rendered_subject": "レンダリングされたタイトル",
+      "rendered_body": "レンダリングされた本文",
+      "btn_close": "閉じる"
+    }
+  },
+  "identity": {
+    "intro_title": "イコマース本人認証ポリシー",
+    "intro": "イコマースモジュールが宣言したポリシーと運営者が追加したポリシーを管理します。決済直前の本人確認などドメイン特化ポリシーを有効化できます。",
+    "purposes_section_title": "このモジュールが登録した本人認証目的",
+    "purposes_section_description": "イコマースモジュールが宣言した本人認証目的です。ポリシーの「認証目的」カラムで選択できます。",
+    "purposes_empty": "このモジュールが登録した本人認証目的がありません。",
+    "allowed_channels": "許可チャネル:",
+    "list_title": "ポリシーリスト",
+    "add_policy": "ポリシー追加",
+    "empty": "登録されたポリシーがありません。",
+    "edit": "編集",
+    "grace_minutes": "{minutes}分",
+    "enable_success": "ポリシーが有効化されました。",
+    "disable_success": "ポリシーが無効化されました。",
+    "toggle_failed": "ポリシー状態の変更に失敗しました。",
+    "no_read_permission": "本人認証ポリシーを閲覧する権限がありません。「eコマース 本人認証ポリシー閲覧」権限が必要です。",
+    "read_only_notice": "本人認証ポリシーを編集する権限がないため、読み取り専用として表示されます。ポリシーを追加·編集·削除するには「eコマース 本人認証ポリシー編集」権限が必要です。",
+    "col": {
+      "key": "ポリシーキー",
+      "scope": "範囲",
+      "target": "対象",
+      "purpose": "目的",
+      "enabled": "有効",
+      "grace": "猶予",
+      "source": "出典",
+      "actions": "操作"
+    },
+    "scope": {
+      "route": "ルート",
+      "hook": "フック",
+      "custom": "カスタム"
+    },
+    "source": {
+      "core": "コア",
+      "module": "モジュール",
+      "plugin": "プラグイン",
+      "admin": "管理者"
+    },
+    "policy_form_editor_label": "本人認証ポリシーの追加/編集"
+  },
+  "save_pending_currency": "追加中の通貨を先に確定（チェックボタン）するか、キャンセルしてから保存してください。",
+  "privacy_retention": {
+    "notice_title": "法令案内 — 事前にご確認ください",
+    "notice_desc": "電子商取引法に従い、契約・申込撤回、代金決済および商品供給に関する記録は5年間保管する必要があるため、保有期間を5年より短くすることはできません。この機能を有効化する前に、プライバシーポリシーに保有期間と削除方法をあらかじめご案内ください。",
+    "title": "終結注文の個人情報保有期間",
+    "description": "購入確定またはキャンセルで終了した注文（進行中の返金・交換・返品がない注文）の注文者・受取人情報は、保有期間経過後に毎日自動的に処理されます。配送中または購入確定前の注文は対象ではありません。",
+    "enabled": "保有期間自動処理",
+    "enabled_hint": "有効化すると、コアの個人情報保有期間作業（毎日実行）が以下の方式で注文を処理します。処理された内容は元に戻すことはできません。",
+    "target_count": "対象{{count}}件",
+    "retention_years": "保有期間",
+    "years_unit": "年",
+    "retention_years_hint": "注文が終結してから起算します。最短5年（電子商取引法）です。",
+    "mode": "処理方式",
+    "modes": {
+      "anonymize": "匿名化（注文は残し個人情報のみマスク）",
+      "delete": "削除（注文ごと削除）"
+    },
+    "anonymize_notice": "注文番号・金額・商品記録はそのまま残り、注文者・受取人の名前・連絡先・住所がマスクされます。交換・返品・返金申請書の返金口座（口座名義人・口座番号）と詳細理由・管理者メモ、交換品の配送先も一緒にマスクされます。処理された注文は非会員注文照会および管理者注文検索（名前・連絡先）ではもう見つけられず、注文番号では引き続き閲覧可能です。",
+    "delete_warning": "削除は元に戻すことができません。注文と決済・配送・キャンセル・返金・交換・返品記録が添付写真ごと一緒に削除され、その注文で作成された商品レビューも画像ごと消失し、商品評価が変わります。決済代行業者画面の領収書・取引照会がその注文番号で開かなくなり、クーポン発行・マイレージ履歴は残りますが注文との接続が切れます。",
+    "preview_hint": "対象件数は保存された設定基準です。値を変更した場合は保存してから再度確認してください。",
+    "targets": {
+      "view": "対象注文の表示",
+      "title": "保有期間処理対象注文",
+      "total": "合計 {{count}}件",
+      "empty": "対象がありません。",
+      "loading": "読み込み中...",
+      "close": "閉じる",
+      "row_label": "保有期間が経過した終結注文",
+      "editor_label": "ショップの個人情報保有期間の対象注文"
+    },
+    "manual_run": {
+      "run": "今すぐ実行",
+      "save_first_hint": "保存されていない変更があります。職権実行は保存された設定で処理されるため、先に保存してください。",
+      "status_active": "{{status}} — {{at}} 受け付け · {{by}}",
+      "last_completed": "最後の職権実行: {{at}} · {{by}} · {{count}}件 処理",
+      "last_failed": "最後の職権実行失敗: {{at}} · {{by}} — {{error}}",
+      "unknown_requester": "不明",
+      "modal_title": "{{target}} — 職権実行",
+      "confirm_desc": "スケジューラーを待たずに今すぐ1回実行します。作業はキューに受け付けられ順番に処理され、終わるとこの画面に結果が表示されます。",
+      "count_label": "処理予定",
+      "count_value": "{{count}}件",
+      "loading": "件数をカウント中...",
+      "mode_label": "処理方式",
+      "modes": {
+        "anonymize": "匿名化",
+        "delete": "削除",
+        "erase_ip": "作成IP削除"
+      },
+      "disabled_notice": "自動実行は無効になっています。職権実行はトグルとは関係なく保存された設定値で今回1回だけ処理します。",
+      "irreversible": "実行するとやり直せません。処理予定件数と対象リストを確認してから実行してください。",
+      "queue_hint": "キューワーカーが動作する必要があります。同じ対象に受け付けられた作業が終わるまでは再度実行できません。",
+      "cancel": "キャンセル",
+      "execute": "実行",
+      "executing": "受け付け中...",
+      "queued_toast": "実行をキューに受け付けました。処理が終わると結果が表示されます。",
+      "queue_failed": "実行を受け付けることができませんでした。",
+      "preview_failed": "対象件数を読み込むことができませんでした。",
+      "editor_label": "ショップの個人情報保有期間の職権実行"
+    }
+  },
+  "save_pending_form": "追加中の :forms フォームを先に追加ボタンで確定するか、キャンセルしてから保存してください。",
+  "save_pending_form_targets": {
+    "exchange_reason": "交換理由",
+    "return_reason": "返品理由",
+    "refund_reason": "返金理由",
+    "carrier": "配送業者",
+    "shipping_type": "配送タイプ",
+    "country": "配送可能国"
+  }
+}
